@@ -24,6 +24,8 @@ import {
 import { BookingConfirmation, MasterHero, MasterPortfolio, ServiceSelector, TimePicker } from '.';
 import Brand from '../ui/Brand';
 
+import type { CountryCode } from 'libphonenumber-js';
+
 interface BookingFlowProps {
   masterId: number;
   onComplete?:
@@ -34,6 +36,7 @@ interface BookingFlowProps {
   services: IService[];
   availableDates: string[];
   customization?: IMasterCustomization | null;
+  defaultCountry: CountryCode;
 }
 
 const BookingFlow: React.FC<BookingFlowProps> = ({
@@ -44,6 +47,7 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
   services,
   availableDates,
   customization,
+  defaultCountry,
 }) => {
   const router = useRouter();
   const [isStorefront, setIsStorefront] = useState(true);
@@ -270,6 +274,7 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
                 isSubmitting={isSubmitting}
                 showContactForm={showContactForm}
                 customization={customization}
+                defaultCountry={defaultCountry}
               />
             )
           ) : null}

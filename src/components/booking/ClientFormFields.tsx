@@ -1,40 +1,49 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 
 import { useMask } from '@react-input/mask';
-import { AsYouType } from 'libphonenumber-js';
+import { type CountryCode, getCountryCallingCode } from 'libphonenumber-js';
+import { Controller, useFormContext } from 'react-hook-form';
+import PhoneInput from 'react-phone-number-input';
+import ua from 'react-phone-number-input/locale/ua';
+import 'react-phone-number-input/style.css';
 
-import { DEFAULT_FORM_FIELDS, getCountryFlagEmoji, type IFormField } from '@/lib/types';
+import {
+  DEFAULT_FORM_FIELDS,
+  type IClientFormData,
+  type IClientFormInput,
+  type IFormField,
+} from '@/lib/types';
 
 interface IClientFormFieldsProps {
   disabled?: boolean;
   formFields?: IFormField[] | null;
+  defaultCountry: CountryCode;
 }
 
-/**
- * Render client contact information form fields.
- *
- * @param props - Component properties.
- * @param props.disabled - Whether the form fields are disabled.
- * @param props.formFields - List of master form field settings.
- * @returns Fragment with a main fieldset and an optional standalone comment field.
- */
+const FieldError: React.FC<{ message?: string }> = ({ message }) =>
+  message ? (
+    <p role="alert" className="mt-1 text-xs font-medium text-red-600">
+      {message}
+    </p>
+  ) : null;
+
 export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
   disabled = false,
   formFields,
+  defaultCountry,
 }) => {
-  const [phone, setPhone] = useState('');
+  const {
+    register,
+    control,
+    formState: { errors },
+  } = useFormContext<IClientFormInput, unknown, IClientFormData>();
+
   const birthdayInputRef = useMask({
     mask: '__.__.____',
     replacement: { _: /\d/ },
   });
-
-  const asYouType = phone ? new AsYouType() : null;
-  if (asYouType && phone) {
-    asYouType.input(phone);
-  }
-  const flag = asYouType ? getCountryFlagEmoji(asYouType.getCountry()) : '';
 
   const allFields = (formFields ?? DEFAULT_FORM_FIELDS).filter((field) => field.isVisible);
   const lastNameField = allFields.find((field) => field.type === 'last_name');
@@ -42,6 +51,8 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
     (field) => field.type !== 'comment' && field.type !== 'last_name'
   );
   const commentField = allFields.find((field) => field.type === 'comment');
+
+  const birthdayRegistration = register('birthday');
 
   return (
     <>
@@ -58,13 +69,14 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
           <input
             id="client_first_name_input"
             type="text"
-            name="firstName"
             autoComplete="given-name"
             autoCapitalize="words"
-            required
             placeholder="Ваше ім'я"
+            aria-invalid={Boolean(errors.firstName)}
             className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none"
+            {...register('firstName')}
           />
+          <FieldError message={errors.firstName?.message} />
         </div>
 
         {/* Dynamic Field: Last Name */}
@@ -78,13 +90,14 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
             <input
               id="client_last_name_input"
               type="text"
-              name="lastName"
               autoComplete="family-name"
               autoCapitalize="words"
               placeholder="Ваше прізвище"
-              required={lastNameField.isRequired}
+              aria-invalid={Boolean(errors.lastName)}
               className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none"
+              {...register('lastName')}
             />
+            <FieldError message={errors.lastName?.message} />
           </div>
         ) : null}
 
@@ -98,32 +111,35 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
             className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
             Телефон <span className="text-red-500">*</span>
           </label>
-          <div className="relative flex w-full items-center bg-transparent">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 flex items-center gap-1.5 select-none">
-              {flag ? <span className="text-base leading-none">{flag}</span> : null}
-              <span className="text-sm font-semibold text-slate-400">+</span>
-            </div>
-
-            <input
-              id="phone_number_input"
-              type="tel"
-              name="phoneNumber"
-              autoComplete="tel"
-              inputMode="numeric"
-              maxLength={15}
-              required
-              className={`w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 transition-all duration-200 ease-out outline-none focus:ring-0 ${
-                flag ? 'pl-11' : 'pl-4'
-              }`}
-              value={phone.replace(/^\+/, '')}
-              onChange={(e) => {
-                const digits = e.target.value.replace(/\D/g, '').slice(0, 15);
-                setPhone(digits ? `+${digits}` : '');
-              }}
-            />
-          </div>
+          <Controller
+            name="phoneNumber"
+            control={control}
+            render={({ field }) => (
+              <PhoneInput
+                id="phone_number_input"
+                name={field.name}
+                defaultCountry={defaultCountry}
+                countryOptionsOrder={['UA', 'PL', 'DE', 'CZ', 'GB', 'US', '|', '...']}
+                labels={ua}
+                international
+                countryCallingCodeEditable
+                disabled={disabled}
+                autoComplete="tel"
+                placeholder={`+${getCountryCallingCode(defaultCountry)}`}
+                className="flex w-full items-center gap-1.5 bg-transparent"
+                numberInputProps={{
+                  inputMode: 'tel',
+                  'aria-invalid': Boolean(errors.phoneNumber),
+                  className:
+                    'w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0',
+                }}
+                value={field.value || undefined}
+                onBlur={field.onBlur}
+                onChange={(value) => field.onChange(value ?? '')}
+              />
+            )}
+          />
+          <FieldError message={errors.phoneNumber?.message} />
         </div>
 
         {/* Dynamic Custom Fields */}
@@ -141,24 +157,18 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                   className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                   Instagram {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
-                <div className="flex w-full items-center bg-transparent">
-                  <span
-                    aria-hidden="true"
-                    className="mr-1 shrink-0 text-sm text-slate-400 select-none">
-                    @
-                  </span>
-                  <input
-                    id="instagram_username_input"
-                    type="text"
-                    name="instagramUsername"
-                    autoComplete="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    placeholder="username"
-                    required={field.isRequired}
-                    className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
-                  />
-                </div>
+                <input
+                  id="instagram_username_input"
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="@username або посилання"
+                  aria-invalid={Boolean(errors.instagramUsername)}
+                  className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
+                  {...register('instagramUsername')}
+                />
+                <FieldError message={errors.instagramUsername?.message} />
               </div>
             );
           }
@@ -173,24 +183,18 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                   className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                   Telegram {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
-                <div className="flex w-full items-center bg-transparent">
-                  <span
-                    aria-hidden="true"
-                    className="mr-1 shrink-0 text-sm text-slate-400 select-none">
-                    @
-                  </span>
-                  <input
-                    id="telegram_username_input"
-                    type="text"
-                    name="telegramUsername"
-                    autoComplete="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    placeholder="username"
-                    required={field.isRequired}
-                    className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
-                  />
-                </div>
+                <input
+                  id="telegram_username_input"
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="@username або посилання"
+                  aria-invalid={Boolean(errors.telegramUsername)}
+                  className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
+                  {...register('telegramUsername')}
+                />
+                <FieldError message={errors.telegramUsername?.message} />
               </div>
             );
           }
@@ -207,16 +211,22 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                   {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
                 <input
-                  ref={birthdayInputRef}
                   id="birthday_input"
                   type="text"
-                  name="birthday"
                   inputMode="numeric"
                   placeholder="15.05 або 15.05.1995"
                   autoComplete="off"
-                  required={field.isRequired}
+                  aria-invalid={Boolean(errors.birthday)}
                   className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
+                  {...birthdayRegistration}
+                  ref={(el) => {
+                    if (el) {
+                      birthdayInputRef.current = el;
+                    }
+                    birthdayRegistration.ref(el);
+                  }}
                 />
+                <FieldError message={errors.birthday?.message} />
               </div>
             );
           }
@@ -236,16 +246,17 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
           </label>
           <textarea
             id="comment_input"
-            name="comment"
             rows={4}
             disabled={disabled}
             autoComplete="off"
             autoCapitalize=""
             spellCheck={false}
             placeholder="Додайте коментар"
-            required={commentField.isRequired}
+            aria-invalid={Boolean(errors.comment)}
             className="w-full resize-none border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0 disabled:cursor-not-allowed"
+            {...register('comment')}
           />
+          <FieldError message={errors.comment?.message} />
         </div>
       ) : null}
     </>

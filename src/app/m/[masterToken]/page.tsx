@@ -140,7 +140,8 @@ export default async function MasterPage({ params }: PageProps) {
   };
 
   const headersList = await headers();
-  const countryHeader = headersList.get('x-vercel-ip-country');
+  const countryHeader =
+    headersList.get('x-client-country') ?? headersList.get('x-vercel-ip-country');
   const defaultCountry: CountryCode =
     countryHeader && isSupportedCountry(countryHeader) ? countryHeader : 'UA';
 

@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { BookingFlow } from "@/components/booking";
+import { notFound } from 'next/navigation';
+
+import { BookingFlow } from '@/components/booking';
 import {
-  fetchPublicMasterProfile,
-  fetchServices,
   fetchAvailableDates,
   fetchMasterCustomization,
-} from "@/lib/api";
-import type { IPublicMasterProfile, IService } from "@/lib/types";
+  fetchPublicMasterProfile,
+  fetchServices,
+} from '@/lib/api';
+import type { IPublicMasterProfile, IService } from '@/lib/types';
+
+import type { Metadata } from 'next';
 
 interface PageProps {
   params: Promise<{ masterToken: string }>;
@@ -22,7 +24,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `Онлайн-запис на послуги до майстра ${profile.name}. Оберіть зручний час та забронюйте візит онлайн.`;
 
     const pageUrl = `https://bookeasy.com.ua/m/${masterToken}`;
-    const imageUrl = profile.avatarUrl || profile.coverUrl || "https://bookeasy.com.ua/og-image.png";
+    const imageUrl =
+      profile.avatarUrl || profile.coverUrl || 'https://bookeasy.com.ua/og-image.png';
 
     return {
       title: `Онлайн-запис — ${profile.name}`,
@@ -33,12 +36,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       openGraph: {
         title: `Онлайн-запис — ${profile.name}`,
         description,
-        type: "profile",
+        type: 'profile',
         url: pageUrl,
         images: [{ url: imageUrl }],
       },
       twitter: {
-        card: "summary_large_image",
+        card: 'summary_large_image',
         title: `Онлайн-запис — ${profile.name}`,
         description,
         images: [imageUrl],
@@ -46,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   } catch {
     return {
-      title: "Сторінку майстра не знайдено",
+      title: 'Сторінку майстра не знайдено',
       robots: {
         index: false,
         follow: false,
@@ -62,7 +65,7 @@ export default async function MasterPage({ params }: PageProps) {
   try {
     profile = await fetchPublicMasterProfile(masterToken);
   } catch (error) {
-    console.error("[MasterPage Error] Failed to fetch master profile:", error);
+    console.error('[MasterPage Error] Failed to fetch master profile:', error);
     notFound();
   }
 
@@ -81,15 +84,15 @@ export default async function MasterPage({ params }: PageProps) {
   }
   const currentUrl = `https://bookeasy.com.ua/m/${masterToken}`;
   const sameAs = [
-    profile.contact?.instagramLink,
-    profile.contact?.telegramLink,
-    profile.contact?.googleMapsLink,
+    profile.contact.instagramLink,
+    profile.contact.telegramLink,
+    profile.contact.googleMapsLink,
   ].filter(Boolean);
 
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": currentUrl,
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': currentUrl,
     name: profile.name,
     ...(currentUrl ? { url: currentUrl } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
@@ -97,35 +100,35 @@ export default async function MasterPage({ params }: PageProps) {
     ...(profile.avatarUrl || profile.coverUrl
       ? { image: profile.avatarUrl || profile.coverUrl }
       : {}),
-    ...(profile.contact?.address
+    ...(profile.contact.address
       ? {
           address: {
-            "@type": "PostalAddress",
+            '@type': 'PostalAddress',
             streetAddress: profile.contact.address,
-            addressCountry: "UA",
+            addressCountry: 'UA',
           },
         }
       : {}),
-    ...(profile.contact?.about ? { description: profile.contact.about } : {}),
-    ...(profile.contact?.phoneNumber ? { telephone: profile.contact.phoneNumber } : {}),
+    ...(profile.contact.about ? { description: profile.contact.about } : {}),
+    ...(profile.contact.phoneNumber ? { telephone: profile.contact.phoneNumber } : {}),
     ...(services.length > 0
       ? {
           hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "Послуги майстра",
+            '@type': 'OfferCatalog',
+            name: 'Послуги майстра',
             itemListElement: services.map((service, index) => ({
-              "@type": "ListItem",
+              '@type': 'ListItem',
               position: index + 1,
               item: {
-                "@type": "Offer",
+                '@type': 'Offer',
                 itemOffered: {
-                  "@type": "Service",
+                  '@type': 'Service',
                   name: service.title,
                   ...(service.description ? { description: service.description } : {}),
                 },
                 price: service.price,
-                priceCurrency: "UAH",
-                availability: "https://schema.org/InStock",
+                priceCurrency: 'UAH',
+                availability: 'https://schema.org/InStock',
               },
             })),
           },

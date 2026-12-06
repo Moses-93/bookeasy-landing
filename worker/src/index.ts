@@ -31,8 +31,14 @@ function isVercelRoute(pathname: string): boolean {
   return false;
 }
 
+type CloudflareRequest = Request & {
+  cf?: {
+    country?: string;
+  };
+};
+
 const worker = {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: CloudflareRequest, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
     if (!isVercelRoute(url.pathname)) {
@@ -45,6 +51,11 @@ const worker = {
     headers.set('Host', new URL(env.VERCEL_ORIGIN).host);
     headers.set('X-Forwarded-Host', url.host);
     headers.set('X-Forwarded-Proto', url.protocol.replace(':', ''));
+
+    const clientCountry = request.cf?.country ?? request.headers.get('cf-ipcountry');
+    if (clientCountry) {
+      headers.set('X-Client-Country', clientCountry);
+    }
 
     const response = await fetch(vercelTarget.toString(), {
       method: request.method,

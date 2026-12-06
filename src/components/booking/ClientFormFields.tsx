@@ -4,6 +4,7 @@ import React from 'react';
 
 import { useMask } from '@react-input/mask';
 import { type CountryCode, getCountryCallingCode } from 'libphonenumber-js';
+import { Globe } from 'lucide-react';
 import { Controller, useFormContext } from 'react-hook-form';
 import PhoneInput from 'react-phone-number-input';
 import ua from 'react-phone-number-input/locale/ua';
@@ -122,6 +123,7 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                 countryOptionsOrder={['UA', 'PL', 'DE', 'CZ', 'GB', 'US', '|', '...']}
                 labels={ua}
                 international
+                internationalIcon={Globe}
                 countryCallingCodeEditable
                 disabled={disabled}
                 autoComplete="tel"

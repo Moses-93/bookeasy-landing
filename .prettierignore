@@ -1,0 +1,8 @@
+.next
+.agents
+contracts
+package-lock.json
+src/lib/api/schema.d.ts
+next.config.ts
+next-env.d.ts
+tsconfig.tsbuildinfo

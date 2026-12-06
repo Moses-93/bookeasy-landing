@@ -1,33 +1,34 @@
-import z from "zod";
-import { isValidPhoneNumber, parsePhoneNumberFromString } from "libphonenumber-js";
-import type { components } from "./api/schema";
+import { isValidPhoneNumber, parsePhoneNumberFromString } from 'libphonenumber-js';
+import z from 'zod';
 
-type Schemas = components["schemas"];
+import type { components } from './api/schema';
+
+type Schemas = components['schemas'];
 
 const TELEGRAM_HANDLE_REGEX = /^[a-zA-Z0-9_]{5,32}$/;
 const INSTAGRAM_HANDLE_REGEX = /^[a-zA-Z0-9._]{1,30}$/;
 
-export type Currency = Schemas["Currency"];
+export type Currency = Schemas['Currency'];
 
 export const durationSchema = z.iso.duration();
 
-export type IContact = Schemas["ContactSchema"];
-export type IPhoto = Schemas["PhotoSchema"];
-export type IPublicMasterProfile = Schemas["PublicMasterProfileSchema"];
-export type IService = Schemas["ResponseServiceSchema"];
-export type IServicePage = Schemas["PaginatedResponse_ResponseServiceSchema_"];
-export type IBookableTimeSlot = Schemas["BookableTimeSlotSchema"];
-export type IBookingStatus = Schemas["BookingStatus"];
-export type IPublicBooking = Schemas["PublicBookingSchema"];
-export type IBookingHistory = Schemas["BookingHistorySchema"];
-export type FieldType = Schemas["FieldType"];
-export type IFormField = Schemas["FormFieldSchema"];
-export type IMasterCustomization = Schemas["MasterCustomizationSchema"];
-export type ICreateBookingRequest = Schemas["CreateAnonymousBookingSchema"];
-export type IBirthday = Schemas["BirthdaySchema"];
+export type IContact = Schemas['ContactSchema'];
+export type IPhoto = Schemas['PhotoSchema'];
+export type IPublicMasterProfile = Schemas['PublicMasterProfileSchema'];
+export type IService = Schemas['ResponseServiceSchema'];
+export type IServicePage = Schemas['PaginatedResponse_ResponseServiceSchema_'];
+export type IBookableTimeSlot = Schemas['BookableTimeSlotSchema'];
+export type IBookingStatus = Schemas['BookingStatus'];
+export type IPublicBooking = Schemas['PublicBookingSchema'];
+export type IBookingHistory = Schemas['BookingHistorySchema'];
+export type FieldType = Schemas['FieldType'];
+export type IFormField = Schemas['FormFieldSchema'];
+export type IMasterCustomization = Schemas['MasterCustomizationSchema'];
+export type ICreateBookingRequest = Schemas['CreateAnonymousBookingSchema'];
+export type IBirthday = Schemas['BirthdaySchema'];
 
 /** Presentation model of a booked service line (summary card). */
-export type IBookedService = Pick<Schemas["BookedServiceSchema"], "title" | "price">;
+export type IBookedService = Pick<Schemas['BookedServiceSchema'], 'title' | 'price'>;
 
 export interface CurrencyInfo {
   code: Currency;
@@ -37,12 +38,11 @@ export interface CurrencyInfo {
 }
 
 export const CURRENCY_METADATA: Record<Currency, CurrencyInfo> = {
-  UAH: { code: "UAH", symbol: "₴", flag: "🇺🇦", label: "Гривня" },
-  USD: { code: "USD", symbol: "$", flag: "🇺🇸", label: "Долар США" },
-  EUR: { code: "EUR", symbol: "€", flag: "🇪🇺", label: "Євро" },
-  PLN: { code: "PLN", symbol: "zł", flag: "🇵🇱", label: "Злотий" },
+  UAH: { code: 'UAH', symbol: '₴', flag: '🇺🇦', label: 'Гривня' },
+  USD: { code: 'USD', symbol: '$', flag: '🇺🇸', label: 'Долар США' },
+  EUR: { code: 'EUR', symbol: '€', flag: '🇪🇺', label: 'Євро' },
+  PLN: { code: 'PLN', symbol: 'zł', flag: '🇵🇱', label: 'Злотий' },
 };
-
 
 /**
  * Convert an ISO 3166-1 alpha-2 country code to a Unicode flag emoji.
@@ -51,10 +51,10 @@ export const CURRENCY_METADATA: Record<Currency, CurrencyInfo> = {
  * @returns Unicode flag emoji string or empty string.
  */
 export const getCountryFlagEmoji = (countryCode?: string | null): string => {
-  if (!countryCode || countryCode.length !== 2) return "";
+  if (!countryCode || countryCode.length !== 2) return '';
   const codePoints = countryCode
     .toUpperCase()
-    .split("")
+    .split('')
     .map((char) => 127397 + char.charCodeAt(0));
   return String.fromCodePoint(...codePoints);
 };
@@ -67,37 +67,37 @@ export const getCountryFlagEmoji = (countryCode?: string | null): string => {
 export const phoneNumberSchema = z
   .string()
   .transform((val) => {
-    const cleaned = val.replace(/\s+/g, "");
-    return cleaned.startsWith("+") ? cleaned : `+${cleaned}`;
+    const cleaned = val.replace(/\s+/g, '');
+    return cleaned.startsWith('+') ? cleaned : `+${cleaned}`;
   })
   .refine((val) => isValidPhoneNumber(val), {
-    message: "Невірний номер телефону",
+    message: 'Невірний номер телефону',
   })
-  .transform((val) => parsePhoneNumberFromString(val)!.format("E.164"));
+  .transform((val) => parsePhoneNumberFromString(val)!.format('E.164'));
 
 export const DEFAULT_FORM_FIELDS: IFormField[] = [
-  { type: "last_name", isVisible: true, isRequired: false, position: 0 },
-  { type: "instagram", isVisible: true, isRequired: false, position: 1 },
-  { type: "telegram", isVisible: true, isRequired: false, position: 2 },
-  { type: "comment", isVisible: false, isRequired: false, position: 3 },
-  { type: "birthday", isVisible: false, isRequired: false, position: 4 },
+  { type: 'last_name', isVisible: true, isRequired: false, position: 0 },
+  { type: 'instagram', isVisible: true, isRequired: false, position: 1 },
+  { type: 'telegram', isVisible: true, isRequired: false, position: 2 },
+  { type: 'comment', isVisible: false, isRequired: false, position: 3 },
+  { type: 'birthday', isVisible: false, isRequired: false, position: 4 },
 ];
 
 export const birthdaySchema = z
-  .string({ error: "Вкажіть дату народження" })
+  .string({ error: 'Вкажіть дату народження' })
   .trim()
   .refine(
     (val) => {
-      const parts = val.split(".");
+      const parts = val.split('.');
       if (parts.length !== 2 && parts.length !== 3) return false;
-      const [day, month, year = "2000"] = parts;
+      const [day, month, year = '2000'] = parts;
       return z.iso.date().safeParse(`${year}-${month}-${day}`).success;
     },
-    { message: "Некоректна дата народження" },
+    { message: 'Некоректна дата народження' }
   )
   .transform((val): IBirthday => {
-    const [day, month, year] = val.split(".").map(Number);
-    return { day, month, year: year ?? null };
+    const parts = val.split('.').map(Number);
+    return { day: parts[0], month: parts[1], year: parts.length === 3 ? parts[2] : null };
   });
 
 /**
@@ -108,24 +108,22 @@ export const birthdaySchema = z
  */
 export const createBookingSchema = (formFields?: IFormField[] | null) => {
   const fields = formFields ?? DEFAULT_FORM_FIELDS;
-  const lastNameField = fields.find((f) => f.type === "last_name");
-  const instagramField = fields.find((f) => f.type === "instagram");
-  const telegramField = fields.find((f) => f.type === "telegram");
-  const commentField = fields.find((f) => f.type === "comment");
-  const birthdayField = fields.find((f) => f.type === "birthday");
+  const lastNameField = fields.find((f) => f.type === 'last_name');
+  const instagramField = fields.find((f) => f.type === 'instagram');
+  const telegramField = fields.find((f) => f.type === 'telegram');
+  const commentField = fields.find((f) => f.type === 'comment');
+  const birthdayField = fields.find((f) => f.type === 'birthday');
 
-  const isLastNameRequired = Boolean(lastNameField?.isVisible && lastNameField?.isRequired);
-  const isInstagramRequired = Boolean(instagramField?.isVisible && instagramField?.isRequired);
-  const isTelegramRequired = Boolean(telegramField?.isVisible && telegramField?.isRequired);
-  const isCommentRequired = Boolean(commentField?.isVisible && commentField?.isRequired);
-  const isBirthdayRequired = Boolean(birthdayField?.isVisible && birthdayField?.isRequired);
+  const isLastNameRequired = Boolean(lastNameField?.isVisible && lastNameField.isRequired);
+  const isInstagramRequired = Boolean(instagramField?.isVisible && instagramField.isRequired);
+  const isTelegramRequired = Boolean(telegramField?.isVisible && telegramField.isRequired);
+  const isCommentRequired = Boolean(commentField?.isVisible && commentField.isRequired);
+  const isBirthdayRequired = Boolean(birthdayField?.isVisible && birthdayField.isRequired);
 
   return z.object({
     masterId: z.number().int().positive(),
     serviceIds: z.array(z.number().int().positive()).min(1),
-    timeSlotIds: z
-      .array(z.number().int().positive())
-      .min(1, "Оберіть часовий слот"),
+    timeSlotIds: z.array(z.number().int().positive()).min(1, 'Оберіть часовий слот'),
     firstName: z
       .string()
       .trim()
@@ -133,10 +131,10 @@ export const createBookingSchema = (formFields?: IFormField[] | null) => {
       .max(100, "Ім'я не може перевищувати 100 символів"),
     lastName: isLastNameRequired
       ? z
-          .string({ error: "Вкажіть прізвище" })
+          .string({ error: 'Вкажіть прізвище' })
           .trim()
-          .min(2, "Прізвище повинно містити щонайменше 2 символи")
-          .max(100, "Прізвище не може перевищувати 100 символів")
+          .min(2, 'Прізвище повинно містити щонайменше 2 символи')
+          .max(100, 'Прізвище не може перевищувати 100 символів')
       : z
           .string()
           .optional()
@@ -149,24 +147,24 @@ export const createBookingSchema = (formFields?: IFormField[] | null) => {
           .pipe(
             z
               .string()
-              .min(2, "Прізвище повинно містити щонайменше 2 символи")
-              .max(100, "Прізвище не може перевищувати 100 символів")
-              .nullable(),
+              .min(2, 'Прізвище повинно містити щонайменше 2 символи')
+              .max(100, 'Прізвище не може перевищувати 100 символів')
+              .nullable()
           ),
     phoneNumber: phoneNumberSchema,
     instagramUsername: isInstagramRequired
       ? z
-          .string({ error: "Вкажіть Instagram нікнейм" })
+          .string({ error: 'Вкажіть Instagram нікнейм' })
           .trim()
-          .min(1, "Вкажіть Instagram нікнейм")
-          .transform((v) => v.replace(/^@+/, ""))
+          .min(1, 'Вкажіть Instagram нікнейм')
+          .transform((v) => v.replace(/^@+/, ''))
           .pipe(
             z
               .string()
               .regex(
                 INSTAGRAM_HANDLE_REGEX,
-                "Instagram нікнейм повинен містити від 1 до 30 символів",
-              ),
+                'Instagram нікнейм повинен містити від 1 до 30 символів'
+              )
           )
       : z
           .string()
@@ -174,7 +172,7 @@ export const createBookingSchema = (formFields?: IFormField[] | null) => {
           .nullable()
           .transform((v) => {
             if (!v) return null;
-            const s = v.trim().replace(/^@+/, "");
+            const s = v.trim().replace(/^@+/, '');
             return s.length > 0 ? s : null;
           })
           .pipe(
@@ -182,24 +180,21 @@ export const createBookingSchema = (formFields?: IFormField[] | null) => {
               .string()
               .regex(
                 INSTAGRAM_HANDLE_REGEX,
-                "Instagram нікнейм повинен містити від 1 до 30 символів",
+                'Instagram нікнейм повинен містити від 1 до 30 символів'
               )
-              .nullable(),
+              .nullable()
           ),
     telegramUsername: isTelegramRequired
       ? z
-          .string({ error: "Вкажіть Telegram нікнейм" })
+          .string({ error: 'Вкажіть Telegram нікнейм' })
           .trim()
-          .min(1, "Вкажіть Telegram нікнейм")
-          .transform((v) => v.replace(/^@+/, ""))
+          .min(1, 'Вкажіть Telegram нікнейм')
+          .transform((v) => v.replace(/^@+/, ''))
           .pipe(
             z
               .string()
-              .min(5, "Telegram нікнейм повинен містити від 5 до 32 символів")
-              .regex(
-                TELEGRAM_HANDLE_REGEX,
-                "Telegram нікнейм повинен містити від 5 до 32 символів",
-              ),
+              .min(5, 'Telegram нікнейм повинен містити від 5 до 32 символів')
+              .regex(TELEGRAM_HANDLE_REGEX, 'Telegram нікнейм повинен містити від 5 до 32 символів')
           )
       : z
           .string()
@@ -207,20 +202,17 @@ export const createBookingSchema = (formFields?: IFormField[] | null) => {
           .nullable()
           .transform((v) => {
             if (!v) return null;
-            const s = v.trim().replace(/^@+/, "");
+            const s = v.trim().replace(/^@+/, '');
             return s.length > 0 ? s : null;
           })
           .pipe(
             z
               .string()
-              .regex(
-                TELEGRAM_HANDLE_REGEX,
-                "Telegram нікнейм повинен містити від 5 до 32 символів",
-              )
-              .nullable(),
+              .regex(TELEGRAM_HANDLE_REGEX, 'Telegram нікнейм повинен містити від 5 до 32 символів')
+              .nullable()
           ),
     comment: isCommentRequired
-      ? z.string({ error: "Додайте коментар" }).trim().min(1, "Додайте коментар")
+      ? z.string({ error: 'Додайте коментар' }).trim().min(1, 'Додайте коментар')
       : z
           .string()
           .optional()
@@ -232,9 +224,9 @@ export const createBookingSchema = (formFields?: IFormField[] | null) => {
           }),
     birthday: isBirthdayRequired
       ? z
-          .string({ error: "Вкажіть дату народження" })
+          .string({ error: 'Вкажіть дату народження' })
           .trim()
-          .min(1, "Вкажіть дату народження")
+          .min(1, 'Вкажіть дату народження')
           .pipe(birthdaySchema)
       : z
           .string()

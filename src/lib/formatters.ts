@@ -1,20 +1,20 @@
-import { format } from "date-fns";
-import { uk } from "date-fns/locale";
-import type { IBookingStatus, Currency } from "@/lib/types";
-import { CURRENCY_METADATA } from "@/lib/types";
+import { format } from 'date-fns';
+import { uk } from 'date-fns/locale';
 
-export const formatPrice = (value: string, currency: Currency = "UAH"): string => {
-  const num = typeof value === "number" ? value : Number(value);
-  const symbol = CURRENCY_METADATA[currency]?.symbol ?? "₴";
+import type { Currency } from '@/lib/types';
+import { CURRENCY_METADATA } from '@/lib/types';
 
-  const amount = new Intl.NumberFormat("uk-UA", {
+export const formatPrice = (value: string, currency: Currency = 'UAH'): string => {
+  const num = typeof value === 'number' ? value : Number(value);
+  const symbol = CURRENCY_METADATA[currency].symbol;
+
+  const amount = new Intl.NumberFormat('uk-UA', {
     minimumFractionDigits: Number.isInteger(num) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(Number.isFinite(num) ? num : 0);
 
   return `${amount} ${symbol}`;
 };
-
 
 /**
  * Parse ISO 8601 duration to total minutes.
@@ -51,8 +51,8 @@ export const formatDuration = (iso8601: string): string => {
  * @example formatLongDate(new Date("2025-03-15")) → "15 березня 2025"
  */
 export const formatLongDate = (value: string | Date): string => {
-  const date = typeof value === "string" ? new Date(value) : value;
-  return format(date, "d MMMM yyyy", { locale: uk });
+  const date = typeof value === 'string' ? new Date(value) : value;
+  return format(date, 'd MMMM yyyy', { locale: uk });
 };
 
 /**
@@ -61,8 +61,8 @@ export const formatLongDate = (value: string | Date): string => {
  * @example formatTime("2025-03-15T14:30:00Z") → "14:30"
  */
 export const formatTime = (value: string | Date): string => {
-  const date = typeof value === "string" ? new Date(value) : value;
-  return format(date, "HH:mm");
+  const date = typeof value === 'string' ? new Date(value) : value;
+  return format(date, 'HH:mm');
 };
 
 /**
@@ -72,16 +72,3 @@ export const parseDecimalString = (value: string): number | null => {
   const parsed = parseFloat(value);
   return isNaN(parsed) ? null : parsed;
 };
-
-/**
- * Booking status label mapping.
- */
-const STATUS_LABELS: Record<IBookingStatus, string> = {
-  pending: "Очікує",
-  active: "Підтверджено",
-  cancelled: "Скасовано",
-  completed: "Завершено",
-};
-
-export const getBookingStatusLabel = (status: string): string =>
-  STATUS_LABELS[status as IBookingStatus] ?? status;

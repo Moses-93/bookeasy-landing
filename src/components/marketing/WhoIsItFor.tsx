@@ -1,14 +1,10 @@
-"use client";
+'use client';
 
-import {
-  Sparkles,
-  PenTool,
-  HandHeart,
-  Briefcase,
-  type LucideIcon,
-} from "lucide-react";
-import { ScrollReveal } from "@/components/ui";
-import { MARKETING_COPY, type DirectionIconKey } from "./copy";
+import { Briefcase, HandHeart, type LucideIcon, PenTool, Sparkles } from 'lucide-react';
+
+import { ScrollReveal } from '@/components/ui';
+
+import { type DirectionIconKey, MARKETING_COPY } from './copy';
 
 const DIRECTION_ICONS: Record<DirectionIconKey, LucideIcon> = {
   beauty: Sparkles,
@@ -20,25 +16,25 @@ const DIRECTION_ICONS: Record<DirectionIconKey, LucideIcon> = {
 export const WhoIsItFor = () => {
   const { eyebrow, heading, subheadline, directions } = MARKETING_COPY.whoIsItFor;
 
-  const cleanHeading = heading.endsWith(":") ? heading.slice(0, -1) : heading;
+  const cleanHeading = heading.endsWith(':') ? heading.slice(0, -1) : heading;
 
   return (
-    <section className="max-w-5xl mx-auto px-6 py-10 sm:py-14 lg:py-16 scroll-mt-20">
-      <ScrollReveal className="mb-8 md:mb-12 text-center flex flex-col items-center">
-        <p className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#8F5E66] font-semibold font-mono mb-3">
+    <section className="mx-auto max-w-5xl scroll-mt-20 px-6 py-10 sm:py-14 lg:py-16">
+      <ScrollReveal className="mb-8 flex flex-col items-center text-center md:mb-12">
+        <p className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:text-xs">
           {eyebrow}
         </p>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#2C050C] font-display max-w-2xl mx-auto text-balance text-center">
+        <h2 className="font-display mx-auto max-w-2xl text-center text-3xl font-semibold tracking-tight text-balance text-[#2C050C] sm:text-4xl md:text-5xl">
           {cleanHeading}
         </h2>
-        {subheadline && (
-          <p className="text-base sm:text-lg text-[#5A3D42] mt-3 sm:mt-4 max-w-2xl leading-relaxed mx-auto font-sans text-balance text-center">
+        {subheadline ? (
+          <p className="mx-auto mt-3 max-w-2xl text-center font-sans text-base leading-relaxed text-balance text-[#5A3D42] sm:mt-4 sm:text-lg">
             {subheadline}
           </p>
-        )}
+        ) : null}
       </ScrollReveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
         {directions.map((d, index) => {
           const Icon = DIRECTION_ICONS[d.iconKey];
           return (
@@ -46,15 +42,14 @@ export const WhoIsItFor = () => {
               key={d.id}
               delay={index * 0.1}
               y={20}
-              className="flex flex-col bg-white/60 backdrop-blur-md rounded-2xl p-6 sm:p-7 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] border border-rose-100/40 hover:border-rose-200 transition-colors duration-300 select-none cursor-default"
-            >
-              <div className="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center flex-shrink-0 mb-4 text-[#8F5E66]">
-                <Icon aria-hidden="true" className="w-6 h-6 text-[#8F5E66]" strokeWidth={1.5} />
+              className="flex cursor-default flex-col rounded-2xl border border-rose-100/40 bg-white/60 p-6 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] backdrop-blur-md transition-colors duration-300 select-none hover:border-rose-200 sm:p-7">
+              <div className="mb-4 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-rose-50 text-[#8F5E66]">
+                <Icon aria-hidden="true" className="h-6 w-6 text-[#8F5E66]" strokeWidth={1.5} />
               </div>
-              <h3 className="font-display font-semibold text-lg sm:text-xl text-[#2C050C] mb-2 tracking-tight">
+              <h3 className="font-display mb-2 text-lg font-semibold tracking-tight text-[#2C050C] sm:text-xl">
                 {d.label}
               </h3>
-              <p className="text-sm sm:text-base text-[#5A3D42] leading-relaxed font-sans">
+              <p className="font-sans text-sm leading-relaxed text-[#5A3D42] sm:text-base">
                 {d.subtitle}
               </p>
             </ScrollReveal>

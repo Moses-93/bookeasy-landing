@@ -1,11 +1,8 @@
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import type {
-  IBookingHistory,
-  IService,
-  IBookableTimeSlot,
-  ICreateBooking,
-} from "@/lib/types";
+import { useState } from 'react';
+
+import { useRouter } from 'next/navigation';
+
+import type { IBookableTimeSlot, IBookingHistory, ICreateBooking, IService } from '@/lib/types';
 
 interface UseBookingFlowOptions {
   onComplete:
@@ -41,9 +38,7 @@ export interface UseBookingFlowReturn {
  * Returns:
  *     UseBookingFlowReturn: Flow state and control handlers.
  */
-export const useBookingFlow = (
-  options: UseBookingFlowOptions,
-): UseBookingFlowReturn => {
+export const useBookingFlow = (options: UseBookingFlowOptions): UseBookingFlowReturn => {
   const { onComplete, maxSteps = 3, initialDate = null } = options;
   const router = useRouter();
 
@@ -54,9 +49,7 @@ export const useBookingFlow = (
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const canProceed =
-    step === 1
-      ? selectedServices.length > 0
-      : Boolean(selectedDate && selectedSlot);
+    step === 1 ? selectedServices.length > 0 : Boolean(selectedDate && selectedSlot);
 
   const toggleService = (service: IService) => {
     setSelectedServices((prev) => {

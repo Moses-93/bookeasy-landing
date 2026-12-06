@@ -1,19 +1,18 @@
-"use client";
+'use client';
 
-import React from "react";
-import Image from "next/image";
-import { TZDate } from "@date-fns/tz";
-import {
-  Send,
-  MapPin,
-  Phone,
-} from "lucide-react";
-import InstagramIcon from "@mui/icons-material/Instagram";
+import React from 'react';
 
-import type { IPublicBooking } from "@/lib/types";
-import { phoneNumberSchema } from "@/lib/types";
-import BookingStatusBadge from "./BookingStatusBadge";
-import BookingSummaryCard from "./BookingSummaryCard";
+import Image from 'next/image';
+
+import { TZDate } from '@date-fns/tz';
+import InstagramIcon from '@mui/icons-material/Instagram';
+import { MapPin, Phone, Send } from 'lucide-react';
+
+import type { IPublicBooking } from '@/lib/types';
+import { phoneNumberSchema } from '@/lib/types';
+
+import BookingStatusBadge from './BookingStatusBadge';
+import BookingSummaryCard from './BookingSummaryCard';
 
 interface BookingSuccessProps {
   booking: IPublicBooking;
@@ -26,20 +25,15 @@ interface BookingSuccessProps {
  * Provides instant confirmation feedback, master profile context,
  * booking details summary, Telegram bot authorization CTA, and return action.
  */
-const BookingSuccess: React.FC<BookingSuccessProps> = ({
-  booking,
-  showSuccessBadge = false,
-}) => {
+const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBadge = false }) => {
   const startsAt = new TZDate(booking.startTime, booking.timezone);
   const endsAt = new TZDate(booking.endTime, booking.timezone);
-  const durationMinutes = Math.round(
-    (endsAt.getTime() - startsAt.getTime()) / 60000,
-  );
+  const durationMinutes = Math.round((endsAt.getTime() - startsAt.getTime()) / 60000);
 
   const baseBotUrl = process.env.NEXT_PUBLIC_TELEGRAM_BOT_URL;
 
   const botUrl = baseBotUrl
-    ? baseBotUrl.includes("?start=")
+    ? baseBotUrl.includes('?start=')
       ? baseBotUrl
       : `${baseBotUrl}?start=start`
     : undefined;
@@ -47,7 +41,6 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
   const contact = booking.masterContact;
 
   const directContacts = React.useMemo(() => {
-    if (!contact) return [];
     const list = [];
 
     if (contact.phoneNumber) {
@@ -56,7 +49,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
         list.push({
           icon: Phone,
           href: `tel:${parsedPhone.data}`,
-          label: "Зателефонувати",
+          label: 'Зателефонувати',
         });
       }
     }
@@ -65,7 +58,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
       list.push({
         icon: Send,
         href: contact.telegramLink,
-        label: "Telegram",
+        label: 'Telegram',
       });
     }
 
@@ -73,7 +66,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
       list.push({
         icon: InstagramIcon,
         href: contact.instagramLink,
-        label: "Instagram",
+        label: 'Instagram',
       });
     }
 
@@ -81,7 +74,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
       list.push({
         icon: MapPin,
         href: contact.googleMapsLink,
-        label: "Карта",
+        label: 'Карта',
       });
     }
 
@@ -94,7 +87,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
 
       <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100">
               {booking.masterAvatarUrl ? (
                 <Image
@@ -112,27 +105,24 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
             </div>
 
             <div className="min-w-0">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                 Майстер
               </span>
-              <h4 className="text-sm font-semibold text-zinc-900 truncate">
-                {booking.masterName}
-              </h4>
+              <h4 className="truncate text-sm font-semibold text-zinc-900">{booking.masterName}</h4>
             </div>
           </div>
 
           {directContacts.length > 0 ? (
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex shrink-0 items-center gap-1.5">
               {directContacts.map((item, idx) => (
                 <a
                   key={idx}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-slate-50/80 text-slate-700 hover:bg-slate-100 hover:text-zinc-950 transition-colors"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-slate-50/80 text-slate-700 transition-colors hover:bg-slate-100 hover:text-zinc-950"
                   aria-label={item.label}
-                  title={item.label}
-                >
+                  title={item.label}>
                   <item.icon size={16} />
                 </a>
               ))}
@@ -140,16 +130,15 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
           ) : null}
         </div>
 
-        {contact?.address ? (
-          <div className="mt-3 pt-3 border-t border-slate-100 flex items-start gap-1.5 text-xs text-slate-600">
-            <MapPin className="h-4 w-4 shrink-0 text-slate-400 mt-0.5" />
+        {contact.address ? (
+          <div className="mt-3 flex items-start gap-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
             {contact.googleMapsLink ? (
               <a
                 href={contact.googleMapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-zinc-950 hover:underline transition-colors leading-relaxed"
-              >
+                className="leading-relaxed transition-colors hover:text-zinc-950 hover:underline">
                 {contact.address}
               </a>
             ) : (
@@ -169,14 +158,14 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
       />
 
       {botUrl ? (
-        <section className="overflow-hidden rounded-2xl border border-sky-200/50 bg-sky-50/40 p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+        <section className="overflow-hidden rounded-2xl border border-sky-200/50 bg-sky-50/40 p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
           <div>
             <h2 className="text-sm font-semibold text-zinc-950 sm:text-base">
               Отримуйте сповіщення у Telegram
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">
-              Слідкуйте за візитами, отримуйте своєчасні нагадування та керуйте
-              записами в один клік.
+              Слідкуйте за візитами, отримуйте своєчасні нагадування та керуйте записами в один
+              клік.
             </p>
           </div>
 
@@ -184,8 +173,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
             href={botUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0088cc] py-2.5 px-4 text-sm font-semibold text-white transition-all hover:bg-[#0077b5] active:scale-[0.98] shadow-[0_4px_14px_rgba(0,136,204,0.25)]"
-          >
+            className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0088cc] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,136,204,0.25)] transition-all hover:bg-[#0077b5] active:scale-[0.98]">
             <Send className="h-4 w-4" />
             <span>Перейти в Telegram-бот</span>
           </a>

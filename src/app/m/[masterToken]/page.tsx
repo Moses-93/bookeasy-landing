@@ -1,4 +1,7 @@
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+
+import { type CountryCode, isSupportedCountry } from 'libphonenumber-js';
 
 import { BookingFlow } from '@/components/booking';
 import {
@@ -136,6 +139,11 @@ export default async function MasterPage({ params }: PageProps) {
       : {}),
   };
 
+  const headersList = await headers();
+  const countryHeader = headersList.get('x-vercel-ip-country');
+  const defaultCountry: CountryCode =
+    countryHeader && isSupportedCountry(countryHeader) ? countryHeader : 'UA';
+
   return (
     <>
       <script
@@ -149,6 +157,7 @@ export default async function MasterPage({ params }: PageProps) {
         availableDates={availableDates}
         showContactForm={true}
         customization={customization}
+        defaultCountry={defaultCountry}
       />
     </>
   );

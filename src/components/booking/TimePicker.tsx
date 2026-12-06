@@ -1,11 +1,12 @@
-"use client";
+'use client';
 
-import React from "react";
-import { Loader2, CalendarX } from "lucide-react";
-import { format, parseISO } from "date-fns";
+import React from 'react';
 
-import type { IBookableTimeSlot } from "@/lib/types";
-import CustomCalendar from "@/components/ui/CustomCalendar";
+import { format, parseISO } from 'date-fns';
+import { CalendarX, Loader2 } from 'lucide-react';
+
+import CustomCalendar from '@/components/ui/CustomCalendar';
+import type { IBookableTimeSlot } from '@/lib/types';
 
 interface TimePickerProps {
   availableDates: string[];
@@ -45,15 +46,15 @@ const TimePicker: React.FC<TimePickerProps> = ({
 
   const formatSlotTime = (slot: IBookableTimeSlot) => {
     const start = parseISO(slot.startTime);
-    return format(start, "HH:mm");
+    return format(start, 'HH:mm');
   };
 
-  const selectedDateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : null;
+  const selectedDateStr = selectedDate ? format(selectedDate, 'yyyy-MM-dd') : null;
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 md:flex-row md:items-start md:justify-center">
       {/* Inline Calendar Grid */}
-      <div className="flex w-full max-w-md flex-col items-center gap-2 rounded-[24px] bg-white/60 backdrop-blur-md border border-white/80 p-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] sm:p-5 md:max-w-lg">
+      <div className="flex w-full max-w-md flex-col items-center gap-2 rounded-[24px] border border-white/80 bg-white/60 p-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md sm:p-5 md:max-w-lg">
         <CustomCalendar
           value={selectedDateStr}
           onChange={(dateStr) => onSelectDate(parseISO(dateStr))}
@@ -66,19 +67,19 @@ const TimePicker: React.FC<TimePickerProps> = ({
       {/* Available Time Slots Grid */}
       <div className="w-full max-w-md flex-1 space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between border-b border-white/50 pb-2">
-          <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+          <h4 className="text-[11px] font-semibold tracking-[0.2em] text-zinc-500 uppercase">
             Доступний час
           </h4>
-          {isSlotsLoading && (
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+          {isSlotsLoading ? (
+            <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
               <Loader2 className="h-3 w-3 animate-spin" />
               Оновлення...
             </div>
-          )}
+          ) : null}
         </div>
 
         {isSlotsLoading && timeSlots.length === 0 ? (
-          <div className="flex h-32 items-center justify-center rounded-[24px] bg-white/60 backdrop-blur-md border border-white/80 shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+          <div className="flex h-32 items-center justify-center rounded-[24px] border border-white/80 bg-white/60 shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
             <Loader2 className="h-6 w-6 animate-spin text-zinc-300" />
           </div>
         ) : timeSlots.length > 0 ? (
@@ -93,23 +94,20 @@ const TimePicker: React.FC<TimePickerProps> = ({
                   onClick={() => onSelectSlot(slot)}
                   className={`w-full rounded-full px-2 py-2 text-sm font-semibold transition-all active:scale-95 sm:px-4 sm:py-2.5 ${
                     isSelected
-                      ? "bg-zinc-950 text-white shadow-[0_8px_20px_rgba(0,0,0,0.2)]"
-                      : "bg-white/40 text-stone-700 shadow-sm hover:bg-white/80 hover:shadow-md"
-                  }`}
-                >
+                      ? 'bg-zinc-950 text-white shadow-[0_8px_20px_rgba(0,0,0,0.2)]'
+                      : 'bg-white/40 text-stone-700 shadow-sm hover:bg-white/80 hover:shadow-md'
+                  }`}>
                   {slotTime}
                 </button>
               );
             })}
           </div>
         ) : !selectedDate ? (
-          <div className="rounded-[24px] bg-white/60 backdrop-blur-md border border-white/80 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
-            <p className="text-sm font-medium text-zinc-400">
-              Оберіть дату в календарі
-            </p>
+          <div className="rounded-[24px] border border-white/80 bg-white/60 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
+            <p className="text-sm font-medium text-zinc-400">Оберіть дату в календарі</p>
           </div>
         ) : (
-          <div className="rounded-[24px] bg-white/60 backdrop-blur-md border border-white/80 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+          <div className="rounded-[24px] border border-white/80 bg-white/60 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
             <p className="text-sm font-medium text-zinc-400">
               На обрану дату вільних віконець немає
             </p>

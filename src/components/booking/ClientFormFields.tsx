@@ -1,13 +1,11 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import { AsYouType } from "libphonenumber-js";
-import { useMask } from "@react-input/mask";
-import {
-  type IFormField,
-  DEFAULT_FORM_FIELDS,
-  getCountryFlagEmoji,
-} from "@/lib/types";
+import React, { useState } from 'react';
+
+import { useMask } from '@react-input/mask';
+import { AsYouType } from 'libphonenumber-js';
+
+import { DEFAULT_FORM_FIELDS, getCountryFlagEmoji, type IFormField } from '@/lib/types';
 
 interface IClientFormFieldsProps {
   disabled?: boolean;
@@ -26,9 +24,9 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
   disabled = false,
   formFields,
 }) => {
-  const [phone, setPhone] = useState("");
+  const [phone, setPhone] = useState('');
   const birthdayInputRef = useMask({
-    mask: "__.__.____",
+    mask: '__.__.____',
     replacement: { _: /\d/ },
   });
 
@@ -36,29 +34,25 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
   if (asYouType && phone) {
     asYouType.input(phone);
   }
-  const flag = asYouType ? getCountryFlagEmoji(asYouType.getCountry()) : "";
+  const flag = asYouType ? getCountryFlagEmoji(asYouType.getCountry()) : '';
 
-  const allFields = (formFields ?? DEFAULT_FORM_FIELDS).filter(
-    (field) => field.isVisible,
-  );
-  const lastNameField = allFields.find((field) => field.type === "last_name");
+  const allFields = (formFields ?? DEFAULT_FORM_FIELDS).filter((field) => field.isVisible);
+  const lastNameField = allFields.find((field) => field.type === 'last_name');
   const customFields = allFields.filter(
-    (field) => field.type !== "comment" && field.type !== "last_name",
+    (field) => field.type !== 'comment' && field.type !== 'last_name'
   );
-  const commentField = allFields.find((field) => field.type === "comment");
+  const commentField = allFields.find((field) => field.type === 'comment');
 
   return (
     <>
       <fieldset
         disabled={disabled}
-        className="bg-white rounded-2xl border-[0.5px] border-slate-200/50 overflow-hidden flex flex-col disabled:opacity-75 transition-opacity"
-      >
+        className="flex flex-col overflow-hidden rounded-2xl border-[0.5px] border-slate-200/50 bg-white transition-opacity disabled:opacity-75">
         {/* Core Field: First Name */}
-        <div className="flex flex-col px-4 py-2.5 border-b border-slate-100 focus-within:bg-slate-50/50 transition-colors">
+        <div className="flex flex-col border-b border-slate-100 px-4 py-2.5 transition-colors focus-within:bg-slate-50/50">
           <label
             htmlFor="client_first_name_input"
-            className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1 cursor-pointer"
-          >
+            className="mb-1 cursor-pointer text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
             Ім&apos;я <span className="text-red-500">*</span>
           </label>
           <input
@@ -69,17 +63,16 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
             autoCapitalize="words"
             required
             placeholder="Ваше ім'я"
-            className="w-full bg-transparent text-slate-900 text-sm placeholder-slate-400 outline-none"
+            className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none"
           />
         </div>
 
         {/* Dynamic Field: Last Name */}
-        {lastNameField && (
-          <div className="flex flex-col px-4 py-2.5 border-b border-slate-100 focus-within:bg-slate-50/50 transition-colors">
+        {lastNameField ? (
+          <div className="flex flex-col border-b border-slate-100 px-4 py-2.5 transition-colors focus-within:bg-slate-50/50">
             <label
               htmlFor="client_last_name_input"
-              className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5 cursor-pointer"
-            >
+              className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
               Прізвище {lastNameField.isRequired ? <span className="text-red-500">*</span> : null}
             </label>
             <input
@@ -90,29 +83,27 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
               autoCapitalize="words"
               placeholder="Ваше прізвище"
               required={lastNameField.isRequired}
-              className="w-full bg-transparent text-slate-900 text-sm placeholder-slate-400 outline-none"
+              className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none"
             />
           </div>
-        )}
+        ) : null}
 
         {/* Core Field: Phone */}
         <div
-          className={`flex flex-col px-4 py-2.5 ${customFields.length > 0 ? "border-b border-slate-100" : ""
-            } focus-within:bg-slate-50/50 transition-colors`}
-        >
+          className={`flex flex-col px-4 py-2.5 ${
+            customFields.length > 0 ? 'border-b border-slate-100' : ''
+          } transition-colors focus-within:bg-slate-50/50`}>
           <label
             htmlFor="phone_number_input"
-            className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5 cursor-pointer"
-          >
+            className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
             Телефон <span className="text-red-500">*</span>
           </label>
-          <div className="relative flex items-center w-full bg-transparent">
+          <div className="relative flex w-full items-center bg-transparent">
             <div
               aria-hidden="true"
-              className="absolute left-0 flex items-center gap-1.5 pointer-events-none select-none"
-            >
-              {flag && <span className="text-base leading-none">{flag}</span>}
-              <span className="text-slate-400 font-semibold text-sm">+</span>
+              className="pointer-events-none absolute left-0 flex items-center gap-1.5 select-none">
+              {flag ? <span className="text-base leading-none">{flag}</span> : null}
+              <span className="text-sm font-semibold text-slate-400">+</span>
             </div>
 
             <input
@@ -123,12 +114,13 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
               inputMode="numeric"
               maxLength={15}
               required
-              className={`w-full border-none bg-transparent p-0 text-sm text-slate-900 outline-none placeholder-slate-400 focus:ring-0 transition-all duration-200 ease-out ${flag ? "pl-11" : "pl-4"
-                }`}
-              value={phone.replace(/^\+/, "")}
+              className={`w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 transition-all duration-200 ease-out outline-none focus:ring-0 ${
+                flag ? 'pl-11' : 'pl-4'
+              }`}
+              value={phone.replace(/^\+/, '')}
               onChange={(e) => {
-                const digits = e.target.value.replace(/\D/g, "").slice(0, 15);
-                setPhone(digits ? `+${digits}` : "");
+                const digits = e.target.value.replace(/\D/g, '').slice(0, 15);
+                setPhone(digits ? `+${digits}` : '');
               }}
             />
           </div>
@@ -137,25 +129,22 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
         {/* Dynamic Custom Fields */}
         {customFields.map((field, index) => {
           const isLast = index === customFields.length - 1;
-          const borderClass = isLast ? "" : "border-b border-slate-100";
+          const borderClass = isLast ? '' : 'border-b border-slate-100';
 
-          if (field.type === "instagram") {
+          if (field.type === 'instagram') {
             return (
               <div
                 key="instagram"
-                className={`flex flex-col px-4 py-2.5 ${borderClass} focus-within:bg-slate-50/50 transition-colors`}
-              >
+                className={`flex flex-col px-4 py-2.5 ${borderClass} transition-colors focus-within:bg-slate-50/50`}>
                 <label
                   htmlFor="instagram_username_input"
-                  className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5 cursor-pointer"
-                >
+                  className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                   Instagram {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
-                <div className="w-full bg-transparent flex items-center">
+                <div className="flex w-full items-center bg-transparent">
                   <span
                     aria-hidden="true"
-                    className="mr-1 shrink-0 text-sm text-slate-400 select-none"
-                  >
+                    className="mr-1 shrink-0 text-sm text-slate-400 select-none">
                     @
                   </span>
                   <input
@@ -167,30 +156,27 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                     spellCheck={false}
                     placeholder="username"
                     required={field.isRequired}
-                    className="w-full border-none bg-transparent p-0 text-sm text-slate-900 outline-none placeholder-slate-400 focus:ring-0"
+                    className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
                   />
                 </div>
               </div>
             );
           }
 
-          if (field.type === "telegram") {
+          if (field.type === 'telegram') {
             return (
               <div
                 key="telegram"
-                className={`flex flex-col px-4 py-2.5 ${borderClass} focus-within:bg-slate-50/50 transition-colors`}
-              >
+                className={`flex flex-col px-4 py-2.5 ${borderClass} transition-colors focus-within:bg-slate-50/50`}>
                 <label
                   htmlFor="telegram_username_input"
-                  className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5 cursor-pointer"
-                >
+                  className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                   Telegram {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
-                <div className="w-full bg-transparent flex items-center">
+                <div className="flex w-full items-center bg-transparent">
                   <span
                     aria-hidden="true"
-                    className="mr-1 shrink-0 text-sm text-slate-400 select-none"
-                  >
+                    className="mr-1 shrink-0 text-sm text-slate-400 select-none">
                     @
                   </span>
                   <input
@@ -202,24 +188,23 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                     spellCheck={false}
                     placeholder="username"
                     required={field.isRequired}
-                    className="w-full border-none bg-transparent p-0 text-sm text-slate-900 outline-none placeholder-slate-400 focus:ring-0"
+                    className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
                   />
                 </div>
               </div>
             );
           }
 
-          if (field.type === "birthday") {
+          if (field.type === 'birthday') {
             return (
               <div
                 key="birthday"
-                className={`flex flex-col px-4 py-2.5 ${borderClass} focus-within:bg-slate-50/50 transition-colors`}
-              >
+                className={`flex flex-col px-4 py-2.5 ${borderClass} transition-colors focus-within:bg-slate-50/50`}>
                 <label
                   htmlFor="birthday_input"
-                  className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5 cursor-pointer"
-                >
-                  Дата народження {field.isRequired ? <span className="text-red-500">*</span> : null}
+                  className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                  Дата народження{' '}
+                  {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
                 <input
                   ref={birthdayInputRef}
@@ -230,7 +215,7 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                   placeholder="15.05 або 15.05.1995"
                   autoComplete="off"
                   required={field.isRequired}
-                  className="w-full border-none bg-transparent p-0 text-sm text-slate-900 outline-none placeholder-slate-400 focus:ring-0"
+                  className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
                 />
               </div>
             );
@@ -241,12 +226,12 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
       </fieldset>
 
       {/* Comment Field */}
-      {commentField && (
-        <div className={`bg-white rounded-2xl border-[0.5px] border-slate-200/50 flex flex-col px-4 py-3 focus-within:bg-slate-50/50 transition-colors transition-opacity ${disabled ? "opacity-75" : ""}`}>
+      {commentField ? (
+        <div
+          className={`flex flex-col rounded-2xl border-[0.5px] border-slate-200/50 bg-white px-4 py-3 transition-colors transition-opacity focus-within:bg-slate-50/50 ${disabled ? 'opacity-75' : ''}`}>
           <label
             htmlFor="comment_input"
-            className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5 cursor-pointer"
-          >
+            className="mb-1.5 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
             Коментар {commentField.isRequired ? <span className="text-red-500">*</span> : null}
           </label>
           <textarea
@@ -259,10 +244,10 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
             spellCheck={false}
             placeholder="Додайте коментар"
             required={commentField.isRequired}
-            className="w-full border-none bg-transparent p-0 text-sm text-slate-900 outline-none placeholder-slate-400 focus:ring-0 resize-none disabled:cursor-not-allowed"
+            className="w-full resize-none border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0 disabled:cursor-not-allowed"
           />
         </div>
-      )}
+      ) : null}
     </>
   );
-}; 
+};

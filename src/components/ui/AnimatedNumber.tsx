@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
+import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
 
 export function AnimatedNumber({
   value,
@@ -16,9 +16,8 @@ export function AnimatedNumber({
 
   return (
     <motion.span
-      viewport={{ once: true, margin: "0px 0px -50px 0px" }}
-      onViewportEnter={() => animate(count, value, { duration: duration / 1000, delay })}
-    >
+      viewport={{ once: true, margin: '0px 0px -50px 0px' }}
+      onViewportEnter={() => animate(count, value, { duration: duration / 1000, delay })}>
       {display}
     </motion.span>
   );

@@ -1,36 +1,33 @@
-import type { Components } from "react-markdown";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown from 'react-markdown';
+
+import type { Components } from 'react-markdown';
 
 const MarkdownComponents: Components = {
   h1: ({ children, ...props }) => (
     <h1
       className="scroll-mt-24 pt-1 text-xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
-      {...props}
-    >
+      {...props}>
       {children}
     </h1>
   ),
   h2: ({ children, ...props }) => (
     <h2
-      className="scroll-mt-24 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500"
-      {...props}
-    >
+      className="scroll-mt-24 pt-4 text-xs font-semibold tracking-[0.14em] text-slate-500 uppercase"
+      {...props}>
       {children}
     </h2>
   ),
   h3: ({ children, ...props }) => (
     <h3
       className="scroll-mt-24 pt-5 text-base font-semibold tracking-tight text-slate-900 sm:text-xl"
-      {...props}
-    >
+      {...props}>
       {children}
     </h3>
   ),
   p: ({ children, ...props }) => (
     <p
-      className="whitespace-pre-line text-sm leading-7 text-slate-700 sm:text-base sm:leading-8"
-      {...props}
-    >
+      className="text-sm leading-7 whitespace-pre-line text-slate-700 sm:text-base sm:leading-8"
+      {...props}>
       {children}
     </p>
   ),
@@ -45,7 +42,7 @@ const MarkdownComponents: Components = {
     </ol>
   ),
   li: ({ children, ...props }) => (
-    <li className="whitespace-pre-line text-sm leading-7 sm:text-base" {...props}>
+    <li className="text-sm leading-7 whitespace-pre-line sm:text-base" {...props}>
       {children}
     </li>
   ),
@@ -53,11 +50,10 @@ const MarkdownComponents: Components = {
   a: ({ href, children, ...props }) => (
     <a
       href={href}
-      target={href?.startsWith("http") ? "_blank" : undefined}
-      rel={href?.startsWith("http") ? "noreferrer noopener" : undefined}
+      target={href?.startsWith('http') ? '_blank' : undefined}
+      rel={href?.startsWith('http') ? 'noreferrer noopener' : undefined}
       className="underline decoration-slate-400 underline-offset-2 hover:text-slate-900"
-      {...props}
-    >
+      {...props}>
       {children}
     </a>
   ),

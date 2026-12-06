@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from 'next/link';
 
 interface BrandProps {
   to?: string;
@@ -7,8 +7,8 @@ interface BrandProps {
   className?: string;
 }
 
-const Brand = ({ to = "/", href, dark = false, className = "" }: BrandProps) => {
-  const fillColor = dark ? "#ffffff" : "#171717";
+const Brand = ({ to = '/', href, dark = false, className = '' }: BrandProps) => {
+  const fillColor = dark ? '#ffffff' : '#171717';
   const linkHref = href || to;
 
   return (
@@ -18,8 +18,7 @@ const Brand = ({ to = "/", href, dark = false, className = "" }: BrandProps) => 
         viewBox="0 0 300 80"
         width="180"
         height="48"
-        className="h-10 w-auto sm:h-12"
-      >
+        className="h-10 w-auto sm:h-12">
         <text
           x="50%"
           y="50%"
@@ -29,8 +28,7 @@ const Brand = ({ to = "/", href, dark = false, className = "" }: BrandProps) => 
           fontSize="32"
           fontWeight="700"
           letterSpacing="6"
-          fill={fillColor}
-        >
+          fill={fillColor}>
           BOOKEASY
         </text>
       </svg>

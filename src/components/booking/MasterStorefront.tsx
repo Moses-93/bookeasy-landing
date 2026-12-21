@@ -9,7 +9,10 @@ import { ChevronLeft, ChevronRight, MapPin, Phone, Send, X } from 'lucide-react'
 
 import { type IPhoto, type IPublicMasterProfile, phoneNumberSchema } from '@/lib/types';
 
-export const MasterHero: React.FC<{ info: IPublicMasterProfile }> = ({ info }) => {
+export const MasterHero: React.FC<{
+  info: IPublicMasterProfile;
+  topRightSlot?: React.ReactNode;
+}> = ({ info, topRightSlot }) => {
   const { name, contact, avatarUrl, coverUrl } = info;
 
   const socials = [];
@@ -57,6 +60,7 @@ export const MasterHero: React.FC<{ info: IPublicMasterProfile }> = ({ info }) =
         ) : (
           <div className="h-full w-full bg-gradient-to-tr from-orange-100/60 via-slate-100 to-slate-200" />
         )}
+        {topRightSlot ? <div className="absolute top-4 right-4 z-20">{topRightSlot}</div> : null}
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -68,6 +72,7 @@ export const MasterHero: React.FC<{ info: IPublicMasterProfile }> = ({ info }) =
                 src={avatarUrl}
                 alt={name}
                 fill
+                loading="eager"
                 className="h-full w-full object-cover"
                 unoptimized
               />
@@ -167,6 +172,7 @@ export const MasterPortfolio: React.FC<{ photos: IPhoto[] }> = ({ photos }) => {
                 src={photo.url}
                 alt="Portfolio"
                 fill
+                loading={index === 0 ? 'eager' : undefined}
                 className="h-full w-full object-cover"
                 unoptimized
               />

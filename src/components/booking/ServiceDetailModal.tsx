@@ -4,8 +4,10 @@ import React, { useEffect } from 'react';
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { Clock, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
-import { formatPrice, getDurationMinutes } from '@/lib/formatters';
+import { useFormatPrice } from '@/hooks/useFormatPrice';
+import { getDurationMinutes } from '@/lib/formatters';
 import type { IService } from '@/lib/types';
 
 interface ServiceDetailModalProps {
@@ -14,6 +16,9 @@ interface ServiceDetailModalProps {
 }
 
 export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service, onClose }) => {
+  const formatPrice = useFormatPrice();
+  const t = useTranslations('booking.services');
+  const tCommon = useTranslations('common.actions');
   useEffect(() => {
     if (!service) return;
 
@@ -69,7 +74,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/60 bg-zinc-100/80 px-3 py-1.5 text-xs font-medium text-zinc-600">
                     <Clock size={13} className="text-zinc-500" />
-                    {getDurationMinutes(service.duration)} хв
+                    {t('minutesShort', { minutes: getDurationMinutes(service.duration) })}
                   </span>
                   <span className="inline-flex items-center rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white tabular-nums">
                     {formatPrice(service.price, service.currency)}
@@ -80,7 +85,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Закрити опис послуги"
+                aria-label={tCommon('close')}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-100/80 text-zinc-500 transition-all hover:bg-zinc-200/80 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-950/30 focus-visible:outline-none active:scale-90">
                 <X size={16} />
               </button>
@@ -96,7 +101,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
               type="button"
               onClick={onClose}
               className="flex h-13 w-full shrink-0 items-center justify-center rounded-[20px] bg-zinc-950 py-3.5 text-[15px] font-semibold text-white shadow-sm transition-all hover:bg-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-950/30 focus-visible:outline-none active:scale-[0.97]">
-              Закрити
+              {tCommon('close')}
             </button>
           </motion.div>
         </motion.div>

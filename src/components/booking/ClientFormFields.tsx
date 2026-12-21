@@ -5,8 +5,10 @@ import React from 'react';
 import { useMask } from '@react-input/mask';
 import { type CountryCode, getCountryCallingCode } from 'libphonenumber-js';
 import { Globe } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 import PhoneInput from 'react-phone-number-input';
+import en from 'react-phone-number-input/locale/en';
 import ua from 'react-phone-number-input/locale/ua';
 import 'react-phone-number-input/style.css';
 
@@ -23,18 +25,28 @@ interface IClientFormFieldsProps {
   defaultCountry: CountryCode;
 }
 
-const FieldError: React.FC<{ message?: string }> = ({ message }) =>
-  message ? (
+const FieldError: React.FC<{ message?: string }> = ({ message }) => {
+  const t = useTranslations();
+  if (!message) return null;
+
+  const text = message.startsWith('validation.') ? t(message as Parameters<typeof t>[0]) : message;
+
+  return (
     <p role="alert" className="mt-1 text-xs font-medium text-red-600">
-      {message}
+      {text}
     </p>
-  ) : null;
+  );
+};
 
 export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
   disabled = false,
   formFields,
   defaultCountry,
 }) => {
+  const locale = useLocale();
+  const t = useTranslations('booking.form');
+  const phoneLabels = locale === 'en' ? en : ua;
+
   const {
     register,
     control,
@@ -65,14 +77,14 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
           <label
             htmlFor="client_first_name_input"
             className="mb-1 cursor-pointer text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-            Ім&apos;я <span className="text-red-500">*</span>
+            {t('firstNameLabel')} <span className="text-red-500">*</span>
           </label>
           <input
             id="client_first_name_input"
             type="text"
             autoComplete="given-name"
             autoCapitalize="words"
-            placeholder="Ваше ім'я"
+            placeholder={t('firstNamePlaceholder')}
             aria-invalid={Boolean(errors.firstName)}
             className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none"
             {...register('firstName')}
@@ -86,14 +98,15 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
             <label
               htmlFor="client_last_name_input"
               className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-              Прізвище {lastNameField.isRequired ? <span className="text-red-500">*</span> : null}
+              {t('lastNameLabel')}{' '}
+              {lastNameField.isRequired ? <span className="text-red-500">*</span> : null}
             </label>
             <input
               id="client_last_name_input"
               type="text"
               autoComplete="family-name"
               autoCapitalize="words"
-              placeholder="Ваше прізвище"
+              placeholder={t('lastNamePlaceholder')}
               aria-invalid={Boolean(errors.lastName)}
               className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none"
               {...register('lastName')}
@@ -110,7 +123,7 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
           <label
             htmlFor="phone_number_input"
             className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-            Телефон <span className="text-red-500">*</span>
+            {t('phoneLabel')} <span className="text-red-500">*</span>
           </label>
           <Controller
             name="phoneNumber"
@@ -121,7 +134,7 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                 name={field.name}
                 defaultCountry={defaultCountry}
                 countryOptionsOrder={['UA', 'PL', 'DE', 'CZ', 'GB', 'US', '|', '...']}
-                labels={ua}
+                labels={phoneLabels}
                 international
                 internationalIcon={Globe}
                 countryCallingCodeEditable
@@ -157,7 +170,8 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                 <label
                   htmlFor="instagram_username_input"
                   className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                  Instagram {field.isRequired ? <span className="text-red-500">*</span> : null}
+                  {t('instagramLabel')}{' '}
+                  {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
                 <input
                   id="instagram_username_input"
@@ -165,7 +179,7 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                   autoComplete="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  placeholder="@username або посилання"
+                  placeholder={t('instagramPlaceholder')}
                   aria-invalid={Boolean(errors.instagramUsername)}
                   className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
                   {...register('instagramUsername')}
@@ -183,7 +197,8 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                 <label
                   htmlFor="telegram_username_input"
                   className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                  Telegram {field.isRequired ? <span className="text-red-500">*</span> : null}
+                  {t('telegramLabel')}{' '}
+                  {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
                 <input
                   id="telegram_username_input"
@@ -191,7 +206,7 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                   autoComplete="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  placeholder="@username або посилання"
+                  placeholder={t('telegramPlaceholder')}
                   aria-invalid={Boolean(errors.telegramUsername)}
                   className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
                   {...register('telegramUsername')}
@@ -209,14 +224,14 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
                 <label
                   htmlFor="birthday_input"
                   className="mb-1 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                  Дата народження{' '}
+                  {t('birthdayLabel')}{' '}
                   {field.isRequired ? <span className="text-red-500">*</span> : null}
                 </label>
                 <input
                   id="birthday_input"
                   type="text"
                   inputMode="numeric"
-                  placeholder="15.05 або 15.05.1995"
+                  placeholder={t('birthdayPlaceholder')}
                   autoComplete="off"
                   aria-invalid={Boolean(errors.birthday)}
                   className="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0"
@@ -244,7 +259,8 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
           <label
             htmlFor="comment_input"
             className="mb-1.5 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-            Коментар {commentField.isRequired ? <span className="text-red-500">*</span> : null}
+            {t('commentLabel')}{' '}
+            {commentField.isRequired ? <span className="text-red-500">*</span> : null}
           </label>
           <textarea
             id="comment_input"
@@ -253,7 +269,7 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
             autoComplete="off"
             autoCapitalize=""
             spellCheck={false}
-            placeholder="Додайте коментар"
+            placeholder={t('commentPlaceholder')}
             aria-invalid={Boolean(errors.comment)}
             className="w-full resize-none border-none bg-transparent p-0 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-0 disabled:cursor-not-allowed"
             {...register('comment')}

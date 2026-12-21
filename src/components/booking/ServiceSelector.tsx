@@ -3,8 +3,10 @@
 import React, { useState } from 'react';
 
 import { Clock, Info } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
-import { formatPrice, getDurationMinutes } from '@/lib/formatters';
+import { useFormatPrice } from '@/hooks/useFormatPrice';
+import { getDurationMinutes } from '@/lib/formatters';
 import type { IService } from '@/lib/types';
 
 import { ServiceDetailModal } from './ServiceDetailModal';
@@ -20,6 +22,8 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
   selectedServices,
   onToggleService,
 }) => {
+  const formatPrice = useFormatPrice();
+  const t = useTranslations('booking.services');
   const [activeInfoService, setActiveInfoService] = useState<IService | null>(null);
   const visibleServices = services;
 
@@ -70,7 +74,7 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
                       onKeyDown={(e) => {
                         e.stopPropagation();
                       }}
-                      aria-label={`Детальніше про послугу ${service.title}`}
+                      aria-label={`${t('details')}: ${service.title}`}
                       className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-950/30 focus-visible:outline-none">
                       <Info size={15} />
                     </button>
@@ -91,7 +95,8 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
                       ? 'border-zinc-950/10 bg-zinc-950/5 text-zinc-950'
                       : 'border-zinc-200 bg-zinc-50 text-stone-500'
                   }`}>
-                  <Clock size={12} /> {getDurationMinutes(service.duration)} хв
+                  <Clock size={12} />{' '}
+                  {t('minutesShort', { minutes: getDurationMinutes(service.duration) })}
                 </span>
                 <span
                   className={`ml-auto block text-right text-[18px] font-semibold tracking-tight whitespace-nowrap tabular-nums transition-colors duration-200 ${
@@ -107,7 +112,7 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
 
       {visibleServices.length === 0 ? (
         <div className="rounded-[24px] border border-white/80 bg-white/60 px-6 py-10 text-center text-sm text-stone-500 shadow-sm backdrop-blur-md">
-          Немає доступних послуг для запису.
+          {t('empty')}
         </div>
       ) : null}
 

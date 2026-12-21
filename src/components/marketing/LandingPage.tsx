@@ -73,8 +73,7 @@ const LandingPage = () => {
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher
               activeLocale={locale}
-              ukHref="/"
-              enHref="/en"
+              href="/"
               ariaLabel={tCommon('languageSwitcher.ariaLabel')}
             />
             <Link

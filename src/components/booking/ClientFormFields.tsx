@@ -12,12 +12,18 @@ import en from 'react-phone-number-input/locale/en';
 import ua from 'react-phone-number-input/locale/ua';
 import 'react-phone-number-input/style.css';
 
+import type { Locale } from '@/i18n/config';
 import {
   DEFAULT_FORM_FIELDS,
   type IClientFormData,
   type IClientFormInput,
   type IFormField,
 } from '@/lib/types';
+
+const PHONE_LABELS: Record<Locale, typeof ua> = {
+  uk: ua,
+  en,
+};
 
 interface IClientFormFieldsProps {
   disabled?: boolean;
@@ -43,9 +49,9 @@ export const ClientFormFields: React.FC<IClientFormFieldsProps> = ({
   formFields,
   defaultCountry,
 }) => {
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const t = useTranslations('booking.form');
-  const phoneLabels = locale === 'en' ? en : ua;
+  const phoneLabels = PHONE_LABELS[locale];
 
   const {
     register,

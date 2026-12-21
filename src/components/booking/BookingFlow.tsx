@@ -166,8 +166,7 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
           topRightSlot={
             <LanguageSwitcher
               activeLocale={locale}
-              ukHref={`/uk/m/${masterToken}`}
-              enHref={`/en/m/${masterToken}`}
+              href={`/m/${masterToken}`}
               variant="floating"
               ariaLabel={tCommon('languageSwitcher.ariaLabel')}
             />

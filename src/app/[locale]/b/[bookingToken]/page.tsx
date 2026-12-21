@@ -80,8 +80,7 @@ export default async function PublicBookingPage({ params, searchParams }: PagePr
           <div className="flex justify-start">
             <LanguageSwitcher
               activeLocale={locale}
-              ukHref={`/uk/b/${bookingToken}`}
-              enHref={`/en/b/${bookingToken}`}
+              href={`/b/${bookingToken}`}
               ariaLabel={messages.common.languageSwitcher.ariaLabel}
             />
           </div>

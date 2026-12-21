@@ -4,6 +4,7 @@ import { format } from 'date-fns';
 import type { IPublicBooking, IPublicMasterProfile, IService } from '@/lib/types';
 
 import { getAlternateLocale, getDateFnsLocale, type Locale, LOCALE_META } from './config';
+import { routing } from './routing';
 
 import type { Messages } from './messages';
 import type { Metadata } from 'next';
@@ -13,7 +14,7 @@ const SITE_URL = 'https://bookeasy.com.ua';
 export function buildLandingMetadata(locale: Locale, messages: Messages): Metadata {
   const m = messages.metadata;
   const altLocale = getAlternateLocale(locale);
-  const canonicalUrl = locale === 'uk' ? SITE_URL : `${SITE_URL}/en`;
+  const canonicalUrl = locale === routing.defaultLocale ? SITE_URL : `${SITE_URL}/${locale}`;
 
   return {
     title: {
@@ -77,10 +78,20 @@ export function buildMasterMetadata(params: {
   const { masterToken, profile, activeLocale, defaultLocale, messages } = params;
   const m = messages.metadata;
 
-  const ukUrl = `${SITE_URL}/uk/m/${masterToken}`;
+  const ukUrl = `${SITE_URL}/m/${masterToken}`;
   const enUrl = `${SITE_URL}/en/m/${masterToken}`;
-  const canonicalUrl = activeLocale === 'uk' ? ukUrl : enUrl;
-  const xDefaultUrl = defaultLocale === 'uk' ? ukUrl : enUrl;
+  const canonicalUrl = defaultLocale === 'en' ? enUrl : activeLocale === 'uk' ? ukUrl : enUrl;
+  const languages: Record<string, string> =
+    defaultLocale === 'en'
+      ? {
+          en: enUrl,
+          'x-default': enUrl,
+        }
+      : {
+          uk: ukUrl,
+          en: enUrl,
+          'x-default': ukUrl,
+        };
 
   const title = m.masterTitle.replace('{name}', profile.name);
   const description =
@@ -92,11 +103,7 @@ export function buildMasterMetadata(params: {
     description,
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        uk: ukUrl,
-        en: enUrl,
-        'x-default': xDefaultUrl,
-      },
+      languages,
     },
     openGraph: {
       title,
@@ -160,7 +167,7 @@ export function buildBookingMetadata(params: {
 }
 
 export function buildLandingJsonLd(locale: Locale, messages: Messages): Record<string, unknown> {
-  const pageUrl = locale === 'uk' ? `${SITE_URL}/` : `${SITE_URL}/en`;
+  const pageUrl = locale === routing.defaultLocale ? `${SITE_URL}/` : `${SITE_URL}/${locale}`;
   const inLanguage = LOCALE_META[locale].bcp47;
 
   return {
@@ -184,7 +191,7 @@ export function buildLandingJsonLd(locale: Locale, messages: Messages): Record<s
             '@type': 'ContactPoint',
             contactType: 'customer support',
             email: 'bookeasy.ua@gmail.com',
-            availableLanguage: ['uk', 'en'],
+            availableLanguage: [...routing.locales],
           },
         ],
       },

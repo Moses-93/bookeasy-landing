@@ -1,28 +1,30 @@
 'use client';
 
 import { Briefcase, HandHeart, type LucideIcon, PenTool, Sparkles } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { ScrollReveal } from '@/components/ui';
 
-import { type DirectionIconKey, MARKETING_COPY } from './copy';
+type DirectionKey = 'beauty' | 'tattoo' | 'massage' | 'practice';
 
-const DIRECTION_ICONS: Record<DirectionIconKey, LucideIcon> = {
-  beauty: Sparkles,
-  tattoo: PenTool,
-  massage: HandHeart,
-  practice: Briefcase,
-};
+const DIRECTIONS: { id: DirectionKey; Icon: LucideIcon }[] = [
+  { id: 'beauty', Icon: Sparkles },
+  { id: 'tattoo', Icon: PenTool },
+  { id: 'massage', Icon: HandHeart },
+  { id: 'practice', Icon: Briefcase },
+];
 
 export const WhoIsItFor = () => {
-  const { eyebrow, heading, subheadline, directions } = MARKETING_COPY.whoIsItFor;
-
+  const t = useTranslations('landing.whoIsItFor');
+  const heading = t('heading');
   const cleanHeading = heading.endsWith(':') ? heading.slice(0, -1) : heading;
+  const subheadline = t('subheadline');
 
   return (
     <section className="mx-auto max-w-5xl scroll-mt-20 px-6 py-10 sm:py-14 lg:py-16">
       <ScrollReveal className="mb-8 flex flex-col items-center text-center md:mb-12">
         <p className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:text-xs">
-          {eyebrow}
+          {t('eyebrow')}
         </p>
         <h2 className="font-display mx-auto max-w-2xl text-center text-3xl font-semibold tracking-tight text-balance text-[#2C050C] sm:text-4xl md:text-5xl">
           {cleanHeading}
@@ -35,26 +37,23 @@ export const WhoIsItFor = () => {
       </ScrollReveal>
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-        {directions.map((d, index) => {
-          const Icon = DIRECTION_ICONS[d.iconKey];
-          return (
-            <ScrollReveal
-              key={d.id}
-              delay={index * 0.1}
-              y={20}
-              className="flex cursor-default flex-col rounded-2xl border border-rose-100/40 bg-white/60 p-6 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] backdrop-blur-md transition-colors duration-300 select-none hover:border-rose-200 sm:p-7">
-              <div className="mb-4 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-rose-50 text-[#8F5E66]">
-                <Icon aria-hidden="true" className="h-6 w-6 text-[#8F5E66]" strokeWidth={1.5} />
-              </div>
-              <h3 className="font-display mb-2 text-lg font-semibold tracking-tight text-[#2C050C] sm:text-xl">
-                {d.label}
-              </h3>
-              <p className="font-sans text-sm leading-relaxed text-[#5A3D42] sm:text-base">
-                {d.subtitle}
-              </p>
-            </ScrollReveal>
-          );
-        })}
+        {DIRECTIONS.map(({ id, Icon }, index) => (
+          <ScrollReveal
+            key={id}
+            delay={index * 0.1}
+            y={20}
+            className="flex cursor-default flex-col rounded-2xl border border-rose-100/40 bg-white/60 p-6 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] backdrop-blur-md transition-colors duration-300 select-none hover:border-rose-200 sm:p-7">
+            <div className="mb-4 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-rose-50 text-[#8F5E66]">
+              <Icon aria-hidden="true" className="h-6 w-6 text-[#8F5E66]" strokeWidth={1.5} />
+            </div>
+            <h3 className="font-display mb-2 text-lg font-semibold tracking-tight text-[#2C050C] sm:text-xl">
+              {t(`directions.${id}.label`)}
+            </h3>
+            <p className="font-sans text-sm leading-relaxed text-[#5A3D42] sm:text-base">
+              {t(`directions.${id}.subtitle`)}
+            </p>
+          </ScrollReveal>
+        ))}
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import Link from 'next/link';
+import { permanentRedirect } from 'next/navigation';
 
 import Brand from '@/components/ui/Brand';
 import Footer from '@/components/ui/Footer';
@@ -10,20 +11,29 @@ import { SharedMarkdownRenderer } from '@/components/ui/MarkdownContent';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Умови користування',
-  description: 'Договір публічної оферти та умови користування сервісом BOOKEASY.',
+  title: 'Політика конфіденційності',
+  description: 'Політика конфіденційності та захисту персональних даних сервісу BOOKEASY.',
   alternates: {
-    canonical: '/terms',
+    canonical: '/privacy-policy',
   },
   openGraph: {
-    title: 'Умови користування — BOOKEASY',
-    description: 'Договір публічної оферти та умови користування сервісом BOOKEASY.',
-    url: 'https://bookeasy.com.ua/terms',
+    title: 'Політика конфіденційності — BOOKEASY',
+    description: 'Політика конфіденційності та захисту персональних даних сервісу BOOKEASY.',
+    url: 'https://bookeasy.com.ua/privacy-policy',
   },
 };
 
-export default async function TermsPage() {
-  const filePath = path.join(process.cwd(), 'src/content/legal/terms.md');
+export default async function PrivacyPolicyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (locale !== 'uk') {
+    permanentRedirect('/privacy-policy');
+  }
+
+  const filePath = path.join(process.cwd(), 'src/content/legal/privacy.md');
   const markdown = await fs.readFile(filePath, 'utf-8');
 
   return (

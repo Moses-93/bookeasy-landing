@@ -4,6 +4,7 @@ import React from 'react';
 
 import { format, parseISO } from 'date-fns';
 import { CalendarX, Loader2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import CustomCalendar from '@/components/ui/CustomCalendar';
 import type { IBookableTimeSlot } from '@/lib/types';
@@ -27,6 +28,8 @@ const TimePicker: React.FC<TimePickerProps> = ({
   onSelectSlot,
   isSlotsLoading = false,
 }) => {
+  const t = useTranslations('booking.calendar');
+
   if (availableDates.length === 0) {
     return (
       <div className="mx-auto max-w-xl rounded-3xl border border-zinc-200/80 bg-white/70 p-6 text-center shadow-[0_8px_30px_rgba(0,0,0,0.04)] backdrop-blur-md sm:p-10">
@@ -34,12 +37,8 @@ const TimePicker: React.FC<TimePickerProps> = ({
           <CalendarX className="h-7 w-7" />
         </div>
         <h3 className="mb-2 text-lg font-bold text-stone-900 sm:text-xl">
-          Немає доступних дат для запису
+          {t('noAvailableDates')}
         </h3>
-        <p className="text-[14px] leading-relaxed text-zinc-500">
-          Наразі у майстра немає вільних віконець у розкладі. Будь ласка, перевірте графік пізніше
-          або зв&apos;яжіться з майстром для узгодження запису.
-        </p>
       </div>
     );
   }
@@ -68,12 +67,12 @@ const TimePicker: React.FC<TimePickerProps> = ({
       <div className="w-full max-w-md flex-1 space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between border-b border-white/50 pb-2">
           <h4 className="text-[11px] font-semibold tracking-[0.2em] text-zinc-500 uppercase">
-            Доступний час
+            {t('availableTime')}
           </h4>
           {isSlotsLoading ? (
             <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
               <Loader2 className="h-3 w-3 animate-spin" />
-              Оновлення...
+              {t('loadingSlots')}
             </div>
           ) : null}
         </div>
@@ -104,13 +103,11 @@ const TimePicker: React.FC<TimePickerProps> = ({
           </div>
         ) : !selectedDate ? (
           <div className="rounded-[24px] border border-white/80 bg-white/60 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
-            <p className="text-sm font-medium text-zinc-400">Оберіть дату в календарі</p>
+            <p className="text-sm font-medium text-zinc-400">{t('noSlotsForDate')}</p>
           </div>
         ) : (
           <div className="rounded-[24px] border border-white/80 bg-white/60 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
-            <p className="text-sm font-medium text-zinc-400">
-              На обрану дату вільних віконець немає
-            </p>
+            <p className="text-sm font-medium text-zinc-400">{t('noSlotsForDate')}</p>
           </div>
         )}
       </div>

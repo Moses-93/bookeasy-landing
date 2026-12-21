@@ -543,6 +543,11 @@ export interface components {
              * @example Europe/Kyiv
              */
             timezone: string;
+            /**
+             * @description ISO 639-1 language code
+             * @example uk
+             */
+            language: components["schemas"]["Language"];
             /** Services */
             services: components["schemas"]["BookedServiceSchema"][];
             /**

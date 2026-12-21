@@ -59,7 +59,7 @@ export const DEFAULT_FORM_FIELDS: IFormField[] = [
 ];
 
 export const birthdaySchema = z
-  .string({ error: 'Вкажіть дату народження' })
+  .string({ error: 'validation.birthdayRequired' })
   .trim()
   .refine(
     (val) => {
@@ -68,7 +68,7 @@ export const birthdaySchema = z
       const [day, month, year = '2000'] = parts;
       return z.iso.date().safeParse(`${year}-${month}-${day}`).success;
     },
-    { error: 'Некоректна дата народження' }
+    { error: 'validation.birthdayInvalid' }
   )
   .transform((val): IBirthday => {
     const parts = val.split('.').map(Number);
@@ -93,14 +93,14 @@ export const createContactFormSchema = (formFields?: IFormField[] | null) => {
     firstName: z
       .string()
       .trim()
-      .min(2, "Ім'я повинно містити щонайменше 2 символи")
-      .max(100, "Ім'я не може перевищувати 100 символів"),
+      .min(2, 'validation.firstNameMin')
+      .max(100, 'validation.firstNameMax'),
     lastName: isLastNameRequired
       ? z
-          .string({ error: 'Вкажіть прізвище' })
+          .string({ error: 'validation.lastNameRequired' })
           .trim()
-          .min(2, 'Прізвище повинно містити щонайменше 2 символи')
-          .max(100, 'Прізвище не може перевищувати 100 символів')
+          .min(2, 'validation.lastNameMin')
+          .max(100, 'validation.lastNameMax')
       : z
           .string()
           .optional()
@@ -113,8 +113,8 @@ export const createContactFormSchema = (formFields?: IFormField[] | null) => {
           .pipe(
             z
               .string()
-              .min(2, 'Прізвище повинно містити щонайменше 2 символи')
-              .max(100, 'Прізвище не може перевищувати 100 символів')
+              .min(2, 'validation.lastNameMin')
+              .max(100, 'validation.lastNameMax')
               .nullable()
           ),
     phoneNumber: phoneNumberSchema,
@@ -123,7 +123,10 @@ export const createContactFormSchema = (formFields?: IFormField[] | null) => {
       : instagramUsernameSchema,
     telegramUsername: isTelegramRequired ? requiredTelegramUsernameSchema : telegramUsernameSchema,
     comment: isCommentRequired
-      ? z.string({ error: 'Додайте коментар' }).trim().min(1, 'Додайте коментар')
+      ? z
+          .string({ error: 'validation.commentRequired' })
+          .trim()
+          .min(1, 'validation.commentRequired')
       : z
           .string()
           .optional()
@@ -135,9 +138,9 @@ export const createContactFormSchema = (formFields?: IFormField[] | null) => {
           }),
     birthday: isBirthdayRequired
       ? z
-          .string({ error: 'Вкажіть дату народження' })
+          .string({ error: 'validation.birthdayRequired' })
           .trim()
-          .min(1, 'Вкажіть дату народження')
+          .min(1, 'validation.birthdayRequired')
           .pipe(birthdaySchema)
       : z
           .string()

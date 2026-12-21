@@ -1,9 +1,11 @@
+'use client';
+
 import React from 'react';
 
 import { format } from 'date-fns';
-import { uk } from 'date-fns/locale';
+import { useFormatter, useTranslations } from 'next-intl';
 
-import { formatPrice } from '@/lib/formatters';
+import { useFormatPrice } from '@/hooks/useFormatPrice';
 import type { Currency, IBookedService } from '@/lib/types';
 
 interface BookingSummaryCardProps {
@@ -23,8 +25,11 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
   totalPrice,
   currency,
 }) => {
-  const dayAndMonth = format(startsAt, 'd MMMM', { locale: uk });
-  const weekday = format(startsAt, 'EEEE', { locale: uk });
+  const intlFormat = useFormatter();
+  const formatPrice = useFormatPrice();
+  const t = useTranslations('booking.summary');
+  const dayAndMonth = intlFormat.dateTime(startsAt, { day: 'numeric', month: 'long' });
+  const weekday = intlFormat.dateTime(startsAt, { weekday: 'long' });
   const formattedTimeRange = `${format(startsAt, 'HH:mm')} – ${format(endsAt, 'HH:mm')}`;
 
   return (
@@ -39,7 +44,7 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
           <span className="text-[15px] font-semibold text-zinc-900">{formattedTimeRange}</span>
           <div className="mt-1 flex justify-end">
             <span className="inline-flex items-center rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-700 tabular-nums">
-              {durationMinutes} хв
+              {t('duration', { minutes: durationMinutes })}
             </span>
           </div>
         </div>
@@ -73,7 +78,7 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
 
         {services.length > 1 ? (
           <div className="flex items-center justify-between border-t border-zinc-100 pt-3 text-sm font-semibold text-zinc-950 sm:text-base">
-            <span>Разом</span>
+            <span>{t('total')}</span>
             <span className="tabular-nums">{formatPrice(totalPrice, currency)}</span>
           </div>
         ) : null}

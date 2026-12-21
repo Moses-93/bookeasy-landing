@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { TZDate } from '@date-fns/tz';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { FormProvider, useForm } from 'react-hook-form';
 import useDetectKeyboardOpen from 'use-detect-keyboard-open';
 
@@ -49,6 +50,9 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({
   customization,
   defaultCountry,
 }) => {
+  const t = useTranslations('booking.form');
+  const tCommon = useTranslations('common.footer');
+
   const contactFormSchema = React.useMemo(
     () => createContactFormSchema(customization?.formFields),
     [customization?.formFields]
@@ -122,11 +126,11 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({
 
         <div className="mt-2 pb-4 text-center text-xs text-slate-400">
           <Link href="/terms" className="transition-colors hover:text-slate-600">
-            Умови
+            {tCommon('termsShort')}
           </Link>
           <span className="mx-2">•</span>
           <Link href="/privacy-policy" className="transition-colors hover:text-slate-600">
-            Конфіденційність
+            {tCommon('privacyShort')}
           </Link>
         </div>
 
@@ -136,7 +140,7 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({
               type="submit"
               disabled={isSubmitting || (showContactForm && !isValid)}
               className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition-all duration-200 hover:bg-zinc-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 sm:text-base">
-              {isSubmitting ? <Loader2 size={22} className="animate-spin" /> : 'Записатися'}
+              {isSubmitting ? <Loader2 size={22} className="animate-spin" /> : t('submit')}
             </button>
           </div>
         </div>

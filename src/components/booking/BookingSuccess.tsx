@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { TZDate } from '@date-fns/tz';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import { MapPin, Phone, Send } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import type { IPublicBooking } from '@/lib/types';
 import { phoneNumberSchema } from '@/lib/types';
@@ -26,6 +27,7 @@ interface BookingSuccessProps {
  * booking details summary, Telegram bot authorization CTA, and return action.
  */
 const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBadge = false }) => {
+  const t = useTranslations('booking');
   const startsAt = new TZDate(booking.startTime, booking.timezone);
   const endsAt = new TZDate(booking.endTime, booking.timezone);
   const durationMinutes = Math.round((endsAt.getTime() - startsAt.getTime()) / 60000);
@@ -49,7 +51,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
         list.push({
           icon: Phone,
           href: `tel:${parsedPhone.data}`,
-          label: 'Зателефонувати',
+          label: t('storefront.phone'),
         });
       }
     }
@@ -74,12 +76,12 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
       list.push({
         icon: MapPin,
         href: contact.googleMapsLink,
-        label: 'Карта',
+        label: t('storefront.map'),
       });
     }
 
     return list;
-  }, [contact]);
+  }, [contact, t]);
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -106,7 +108,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
 
             <div className="min-w-0">
               <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                Майстер
+                {t('summary.specialist')}
               </span>
               <h4 className="truncate text-sm font-semibold text-zinc-900">{booking.masterName}</h4>
             </div>
@@ -161,12 +163,8 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
         <section className="overflow-hidden rounded-2xl border border-sky-200/50 bg-sky-50/40 p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
           <div>
             <h2 className="text-sm font-semibold text-zinc-950 sm:text-base">
-              Отримуйте сповіщення у Telegram
+              {t('success.telegramCta')}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">
-              Слідкуйте за візитами, отримуйте своєчасні нагадування та керуйте записами в один
-              клік.
-            </p>
           </div>
 
           <a
@@ -175,7 +173,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
             rel="noopener noreferrer"
             className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0088cc] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,136,204,0.25)] transition-all hover:bg-[#0077b5] active:scale-[0.98]">
             <Send className="h-4 w-4" />
-            <span>Перейти в Telegram-бот</span>
+            <span>{t('storefront.telegram')}</span>
           </a>
         </section>
       ) : null}

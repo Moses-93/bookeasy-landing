@@ -1,4 +1,8 @@
+'use client';
+
 import Link from 'next/link';
+
+import { useTranslations } from 'next-intl';
 
 import Brand from './Brand';
 
@@ -22,6 +26,7 @@ const resolveSupportHref = (value: string | null): string | null => {
 };
 
 const Footer = () => {
+  const t = useTranslations('common.footer');
   const currentYear = new Date().getFullYear();
   const supportHref = resolveSupportHref(SUPPORT_EMAIL);
 
@@ -44,14 +49,14 @@ const Footer = () => {
           ) : null}
           {supportHref ? (
             <a href={supportHref} className="text-center hover:text-slate-900">
-              Підтримка
+              {t('support')}
             </a>
           ) : null}
           <Link href="/terms" className="text-center hover:text-slate-900">
-            Умови користування
+            {t('terms')}
           </Link>
           <Link href="/privacy-policy" className="text-center hover:text-slate-900">
-            Політика конфіденційності
+            {t('privacy')}
           </Link>
         </div>
       </div>

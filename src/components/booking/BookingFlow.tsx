@@ -7,10 +7,13 @@ import { useRouter } from 'next/navigation';
 import { format, parseISO } from 'date-fns';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CalendarDays, ChevronLeft } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { useBookingFlow } from '@/hooks/useBookingFlow';
-import { createAnonymousBooking, fetchBookableTimeSlots } from '@/lib/api';
-import { formatPrice, getDurationMinutes } from '@/lib/formatters';
+import { useFormatPrice } from '@/hooks/useFormatPrice';
+import type { Locale } from '@/i18n/config';
+import { ApiError, createAnonymousBooking, fetchBookableTimeSlots } from '@/lib/api';
+import { getDurationMinutes } from '@/lib/formatters';
 import {
   durationSchema,
   type IBookableTimeSlot,
@@ -23,11 +26,13 @@ import {
 
 import { BookingConfirmation, MasterHero, MasterPortfolio, ServiceSelector, TimePicker } from '.';
 import Brand from '../ui/Brand';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
 
 import type { CountryCode } from 'libphonenumber-js';
 
 interface BookingFlowProps {
   masterId: number;
+  masterToken: string;
   onComplete?:
     | ((data: ICreateBooking) => Promise<IBookingHistory>)
     | ((data: ICreateBooking) => IBookingHistory);
@@ -41,6 +46,7 @@ interface BookingFlowProps {
 
 const BookingFlow: React.FC<BookingFlowProps> = ({
   masterId,
+  masterToken,
   onComplete,
   masterInfo,
   showContactForm = false,
@@ -50,6 +56,10 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
   defaultCountry,
 }) => {
   const router = useRouter();
+  const locale = useLocale() as Locale;
+  const formatPrice = useFormatPrice();
+  const t = useTranslations('booking');
+  const tCommon = useTranslations('common');
   const [isStorefront, setIsStorefront] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -128,27 +138,40 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
     try {
       const result = await handleBook(booking);
       if (result.publicId) {
-        router.push(`/b/${result.publicId}?confirmed=true`);
+        router.push(`/${locale}/b/${result.publicId}?confirmed=true`);
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Помилка при створенні бронювання';
-      setErrorMsg(message);
+      if (error instanceof ApiError) {
+        setErrorMsg(error.hasServerMessage ? error.message : t(`errors.${error.errorCode}`));
+      } else {
+        setErrorMsg(t('errors.generic'));
+      }
     }
   };
 
   const stepHeader =
     step === 1
-      ? { title: 'Оберіть послугу' }
+      ? { title: t('steps.selectServices') }
       : step === 2
-        ? { title: 'Оберіть час' }
+        ? { title: t('steps.selectDateTime') }
         : step === 3
-          ? { title: 'Підтвердження' }
+          ? { title: t('steps.confirmBooking') }
           : null;
 
   if (isStorefront) {
     return (
       <div className="min-h-screen bg-[#FDFBFB] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FFF0F0]/50 via-[#FDFBFB] to-[#FDFBFB] pb-24 sm:pb-28">
-        <MasterHero info={masterInfo} />
+        <MasterHero
+          info={masterInfo}
+          topRightSlot={
+            <LanguageSwitcher
+              activeLocale={locale}
+              href={`/m/${masterToken}`}
+              variant="floating"
+              ariaLabel={tCommon('languageSwitcher.ariaLabel')}
+            />
+          }
+        />
 
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <MasterPortfolio photos={masterInfo.portfolio ?? []} />
@@ -161,7 +184,7 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
               setIsStorefront(false);
             }}
             className="pointer-events-auto h-[52px] w-full max-w-xl rounded-2xl bg-zinc-950 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-all duration-200 hover:bg-zinc-800 active:scale-[0.98] sm:text-base">
-            Записатися
+            {t('storefront.bookOnline')}
           </button>
         </footer>
       </div>
@@ -209,7 +232,7 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
       {masterInfo.onlineBooking === false ? (
         <div className="flex items-center gap-2.5 border-y border-amber-100 bg-amber-50 px-4 py-3 text-[13px] font-medium text-amber-900 sm:px-6">
           <div className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
-          Онлайн-запис наразі вимкнено майстром. Ви можете переглядати послуги та віконця.
+          {t('storefront.onlineBookingDisabled')}
         </div>
       ) : null}
 
@@ -256,12 +279,10 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
                   <CalendarDays className="h-7 w-7" />
                 </div>
                 <h2 className="mb-3 text-xl font-bold text-stone-900">
-                  Онлайн-запис наразі вимкнено
+                  {t('storefront.onlineBookingDisabled')}
                 </h2>
                 <p className="mb-8 text-[14px] leading-relaxed text-zinc-500">
-                  Майстер тимчасово призупинив онлайн-бронювання. Ви можете переглядати послуги та
-                  вільні години, але підтвердити запис через сайт наразі неможливо. Будь ласка,
-                  зв&apos;яжіться з майстром через контакти вище для бронювання.
+                  {t('storefront.onlineBookingDisabledDescription')}
                 </p>
               </div>
             ) : (
@@ -295,13 +316,14 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
               {step === 1 ? (
                 <div className="flex items-center justify-between gap-3 sm:gap-4">
                   <div className="w-[35%] min-w-0 shrink-0 truncate text-[14px] font-bold tracking-tight text-zinc-900 sm:text-[15px]">
-                    {totalDurationMinutes} хв • {formatPrice(totalPrice.toString(), currency)}
+                    {t('services.minutesShort', { minutes: totalDurationMinutes })} •{' '}
+                    {formatPrice(totalPrice.toString(), currency)}
                   </div>
                   <button
                     type="button"
                     onClick={handleNext}
                     className="flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-zinc-950 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition-all duration-200 hover:bg-zinc-800 active:scale-[0.98] sm:text-base">
-                    Далі
+                    {tCommon('actions.continue')}
                   </button>
                 </div>
               ) : (
@@ -309,7 +331,7 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
                   type="button"
                   onClick={handleNext}
                   className="h-[52px] w-full rounded-2xl bg-zinc-950 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition-all duration-200 hover:bg-zinc-800 active:scale-[0.98] sm:text-base">
-                  Продовжити
+                  {tCommon('actions.continue')}
                 </button>
               )}
             </div>

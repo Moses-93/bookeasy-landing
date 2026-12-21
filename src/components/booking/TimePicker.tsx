@@ -39,6 +39,9 @@ const TimePicker: React.FC<TimePickerProps> = ({
         <h3 className="mb-2 text-lg font-bold text-stone-900 sm:text-xl">
           {t('noAvailableDates')}
         </h3>
+        <p className="text-[14px] leading-relaxed text-zinc-500">
+          {t('noAvailableDatesDescription')}
+        </p>
       </div>
     );
   }
@@ -103,7 +106,7 @@ const TimePicker: React.FC<TimePickerProps> = ({
           </div>
         ) : !selectedDate ? (
           <div className="rounded-[24px] border border-white/80 bg-white/60 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
-            <p className="text-sm font-medium text-zinc-400">{t('noSlotsForDate')}</p>
+            <p className="text-sm font-medium text-zinc-400">{t('selectDatePrompt')}</p>
           </div>
         ) : (
           <div className="rounded-[24px] border border-white/80 bg-white/60 px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">

@@ -23,6 +23,7 @@
     "actions": {
       "close": "Закрити",
       "back": "Назад",
+      "next": "Далі",
       "continue": "Продовжити"
     }
   },
@@ -211,11 +212,13 @@
   "pricing": {
     "monthly": "Місяць",
     "yearly": "Рік",
-    "perMonth": "щомісяця",
-    "perYear": "щороку",
+    "perMonth": "міс",
+    "perYear": "рік",
     "freeMonthsBadge": "{count, plural, one {# місяць} few {# місяці} many {# місяців} other {# місяців}} безкоштовно",
     "discountBadge": "-{percent}% для перших клієнтів",
-    "savingsNote": "Економія {amount} на рік",
+    "wasPrice": "Було",
+    "savingsYearly": "Економія {amount} на рік",
+    "savingsMonthly": "Економія {amount} щомісяця",
     "planDescription": "Усі можливості BOOKEASY без обмежень",
     "cta": "Спробувати безкоштовно",
     "trialNote": "Почніть 7-денний безкоштовний період. Скасуйте в будь-який момент.",
@@ -266,7 +269,7 @@
       "portfolio": "Портфоліо",
       "services": "Послуги",
       "about": "Про майстра",
-      "phone": "Телефон",
+      "call": "Зателефонувати",
       "map": "Карта",
       "instagram": "Instagram",
       "telegram": "Telegram",
@@ -284,6 +287,7 @@
       "hoursShort": "{hours} год",
       "hoursMinutesShort": "{hours} год {minutes} хв",
       "details": "Детальніше",
+      "closeDetails": "Закрити опис послуги",
       "selectedCount": "{count, plural, one {# послуга} few {# послуги} many {# послуг} other {# послуг}}"
     },
     "calendar": {
@@ -291,6 +295,8 @@
       "prevMonth": "Попередній місяць",
       "nextMonth": "Наступний місяць",
       "noAvailableDates": "Наразі немає вільних дат для запису",
+      "noAvailableDatesDescription": "Наразі у майстра немає вільних віконець у розкладі. Будь ласка, перевірте графік пізніше або зв'яжіться з майстром для узгодження запису.",
+      "selectDatePrompt": "Оберіть дату в календарі",
       "loadingSlots": "Завантаження вільних віконець...",
       "noSlotsForDate": "На обрану дату немає вільних віконець",
       "availableTime": "Доступний час"
@@ -321,6 +327,7 @@
     },
     "status": {
       "confirmed": "Запис підтверджено",
+      "confirmedSubtitle": "Деталі вашого візиту збережено",
       "pending": "Очікує підтвердження",
       "completed": "Візит завершено",
       "cancelled": "Запис скасовано",
@@ -329,6 +336,8 @@
     },
     "success": {
       "badge": "Ви успішно записалися",
+      "telegramTitle": "Отримуйте сповіщення у Telegram",
+      "telegramDescription": "Слідкуйте за візитами, отримуйте своєчасні нагадування та керуйте записами в один клік.",
       "telegramCta": "Перейти в Telegram-бот",
       "contactMaster": "Зв'язатися з майстром"
     },

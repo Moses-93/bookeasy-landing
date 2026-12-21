@@ -85,7 +85,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
               <button
                 type="button"
                 onClick={onClose}
-                aria-label={tCommon('close')}
+                aria-label={t('closeDetails')}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-100/80 text-zinc-500 transition-all hover:bg-zinc-200/80 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-950/30 focus-visible:outline-none active:scale-90">
                 <X size={16} />
               </button>

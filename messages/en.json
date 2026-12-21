@@ -1,0 +1,363 @@
+{
+  "common": {
+    "brandName": "BOOKEASY",
+    "nav": {
+      "login": "Sign in",
+      "try": "Try free",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "home": "Home"
+    },
+    "footer": {
+      "support": "Support",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "termsShort": "Terms",
+      "privacyShort": "Privacy"
+    },
+    "languageSwitcher": {
+      "ariaLabel": "Select language",
+      "uk": "Українська",
+      "en": "English"
+    },
+    "actions": {
+      "close": "Close",
+      "back": "Back",
+      "continue": "Continue"
+    }
+  },
+  "metadata": {
+    "siteTitleDefault": "Client Booking & Schedule Management — BOOKEASY",
+    "siteTitleTemplate": "%s — BOOKEASY",
+    "siteDescription": "Appointment scheduling and client management app. Client directory, visit history, analytics, reminders, and 24/7 online booking.",
+    "ogTitle": "Client Booking & Schedule Management — BOOKEASY",
+    "twitterTitle": "BOOKEASY — Client Booking & Schedule Management",
+    "masterTitle": "Online Booking — {name}",
+    "masterDescriptionFallback": "Book an appointment online with {name}. Choose a convenient time slot and schedule your visit.",
+    "masterNotFoundTitle": "Specialist page not found",
+    "masterOfferCatalogName": "Services",
+    "bookingTitle": "Appointment with {name} — {date}, {time}",
+    "bookingNotFoundTitle": "Appointment not found"
+  },
+  "landing": {
+    "eyebrow": "Online booking for independent professionals",
+    "hero": "A tool that <italic>cares</italic> for your craft.",
+    "subheadline": "Control every slot in your schedule and let the system send client reminders. Keep your calendar full without late-night back-and-forth in DMs.",
+    "primaryCta": "Start free trial",
+    "secondaryCta": "How it works",
+    "heroTrialFree": "7 days free",
+    "heroNoCard": "No credit card required",
+    "pricingEyebrow": "subscription pricing",
+    "socialProof": {
+      "bookingsWeekly": "bookings every week",
+      "newMastersDaily": "new specialists daily",
+      "savedHoursMonthly": "hours saved every month"
+    },
+    "whoIsItFor": {
+      "eyebrow": "Who it's for",
+      "heading": "BOOKEASY is built for everyone who runs by appointment",
+      "subheadline": "If your day is structured around time slots, services, and returning clients — BOOKEASY adapts to your working rhythm.",
+      "directions": {
+        "beauty": {
+          "label": "Beauty",
+          "subtitle": "Nails, hair, brows & lashes, cosmetology"
+        },
+        "tattoo": {
+          "label": "Tattoo",
+          "subtitle": "Tattoo artistry, piercing, permanent makeup"
+        },
+        "massage": {
+          "label": "Massage",
+          "subtitle": "Body massage, SPA, osteopathy, rehabilitation"
+        },
+        "practice": {
+          "label": "Private Practice",
+          "subtitle": "Consultations, psychotherapy, photography"
+        }
+      }
+    },
+    "benefits": {
+      "eyebrow": "What you get",
+      "hero": "A service that takes care of you while you take care of your clients.",
+      "items": {
+        "schedule": {
+          "title": "Schedule control",
+          "text": "Open booking when it suits you — and close it when you need a break. Buffer times prevent last-minute surprises. Client flow follows your rhythm, not the other way around.",
+          "imageAlt": "Calendar schedule screen"
+        },
+        "clients": {
+          "title": "Client directory & visit history",
+          "text": "Every visit and client record in one clean workspace. Built to protect you from chaos, double bookings, and unnecessary stress.",
+          "imageAlt": "Client profile and appointment details screens"
+        },
+        "booking": {
+          "title": "Effortless booking",
+          "text": "Clients book on their own, so you never waste time and energy coordinating time slots manually.",
+          "imageAlt": "Public specialist storefront for online booking"
+        },
+        "finances": {
+          "title": "Finances under control",
+          "text": "100% visibility into your business performance. Track income, expenses, and calendar occupancy without messy spreadsheets.",
+          "imageAlt": "Income and expenses analytics screen"
+        },
+        "blacklist": {
+          "title": "Client blacklist",
+          "text": "Uncompromising protection of your boundaries. Automatically decline bookings from unwanted clients so you only work with people you trust."
+        },
+        "migration": {
+          "title": "Start without stress",
+          "text": "We'll migrate your client list and appointments from other apps or spreadsheets for free."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "How it works",
+      "hero": "Booking becomes part of your service, not an endless chat.",
+      "steps": {
+        "register": {
+          "title": "Sign up",
+          "text": "Create your account in seconds."
+        },
+        "configure": {
+          "title": "Set up",
+          "text": "Add your services and open time slots."
+        },
+        "share": {
+          "title": "Share your link",
+          "text": "Place your personal booking link on social media."
+        },
+        "accept": {
+          "title": "Accept bookings",
+          "text": "Clients book themselves while you get instant notifications."
+        }
+      }
+    },
+    "pricingTitle": "One plan — every feature included.",
+    "pricingSubheadline": "Every BOOKEASY capability in one transparent plan with no hidden fees or add-ons.",
+    "faq": {
+      "eyebrow": "FAQ",
+      "hero": "Everything you need to know before getting started.",
+      "items": [
+        {
+          "question": "Who is BOOKEASY built for?",
+          "answer": "BOOKEASY is designed for professionals managing client appointments in beauty, tattoo, massage, private practice, or media. If you want a clean workspace for bookings, visit history, and schedule control without notebooks or spreadsheets, it's for you."
+        },
+        {
+          "question": "How does online booking work?",
+          "answer": "You share your personal booking link on social media. Clients pick a service and available time slot and enter their details. You receive a notification, and the client gets a confirmation and visit reminder."
+        },
+        {
+          "question": "How do I install the app on my phone?",
+          "answer": "Open bookeasy.com.ua in Safari → Share → Add to Home Screen → Add. You can also use the native iOS app."
+        },
+        {
+          "question": "Can you help migrate my existing data?",
+          "answer": "Yes, migration is free. We'll help transfer your client directory and services from other apps or spreadsheets so you don't have to spend time doing it manually."
+        },
+        {
+          "question": "Can I showcase my portfolio?",
+          "answer": "Yes. Your public page includes a portfolio section so clients can browse your work before booking."
+        },
+        {
+          "question": "How are double bookings prevented?",
+          "answer": "Every booked slot immediately disappears for other clients — double bookings are impossible."
+        },
+        {
+          "question": "Is there protection against overlapping slots?",
+          "answer": "Yes. The system prevents creating overlapping time slots or bookings, and buffer settings stop last-minute visits."
+        },
+        {
+          "question": "Is there a limit on the number of clients?",
+          "answer": "No. Your client directory and number of appointments are unlimited."
+        },
+        {
+          "question": "How much do reminders and notifications cost?",
+          "answer": "They're included at no extra cost. All automated notifications are part of your subscription with no limits."
+        },
+        {
+          "question": "Do I need a bank card to sign up?",
+          "answer": "No. Sign up, configure your profile, and start accepting bookings right away. Payment details are only needed when you decide to continue your subscription."
+        },
+        {
+          "question": "What happens after the free trial?",
+          "answer": "After 7 free days, you have 3 more days to subscribe and continue without interruption. If you don't subscribe, full profile functionality is paused."
+        },
+        {
+          "question": "Can I block an unwanted client?",
+          "answer": "Yes. Clients on your blacklist cannot book your open slots — their booking attempts are automatically declined."
+        },
+        {
+          "question": "How does customer support work?",
+          "answer": "We're available on Telegram and Instagram. We respond personally, help configure your workspace, and resolve technical questions promptly."
+        }
+      ]
+    },
+    "jsonLd": {
+      "description": "Appointment scheduling and client management app. Client directory, visit history, analytics, reminders, and 24/7 online booking.",
+      "featureList": [
+        "24/7 online booking",
+        "Calendar & schedule control",
+        "Client directory & visit history",
+        "Client reminders",
+        "Income tracking",
+        "Schedule occupancy analytics",
+        "Income & expense tracking",
+        "Client blacklist",
+        "Work portfolio",
+        "Personal booking link for social media"
+      ]
+    }
+  },
+  "pricing": {
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "perMonth": "/ mo",
+    "perYear": "/ yr",
+    "freeMonthsBadge": "+{count, plural, one {# month} other {# months}} free",
+    "discountBadge": "-{percent}%",
+    "savingsNote": "Save {amount} per year",
+    "planDescription": "All BOOKEASY features with no limits",
+    "cta": "Try for free",
+    "trialNote": "Start a 7-day free trial. Cancel anytime.",
+    "features": {
+      "portfolio": {
+        "name": "Portfolio",
+        "description": "Showcase your work so clients see your expertise at a glance."
+      },
+      "notifications": {
+        "name": "Notifications",
+        "description": "Reminders reduce no-shows and keep everyone informed about each visit."
+      },
+      "statistics": {
+        "name": "Analytics",
+        "description": "Key business metrics and performance insights in one app."
+      },
+      "blacklist": {
+        "name": "Blacklist",
+        "description": "Unwanted clients are politely prevented from booking."
+      },
+      "visitHistory": {
+        "name": "Visit history",
+        "description": "Every client's past appointments stored in one place."
+      },
+      "onlineBooking": {
+        "name": "24/7 online booking",
+        "description": "Clients book open slots anytime without manual back-and-forth."
+      },
+      "notes": {
+        "name": "Appointment notes",
+        "description": "Keep important details and client preferences right on the booking."
+      },
+      "noOverlaps": {
+        "name": "Conflict-free schedule",
+        "description": "Built-in protection against double bookings on the same slot."
+      },
+      "selfCancellation": {
+        "name": "Self-cancellation",
+        "description": "Clients can cancel in one tap and you get notified instantly."
+      }
+    }
+  },
+  "booking": {
+    "storefront": {
+      "bookOnline": "Book now",
+      "onlineBookingDisabled": "Online booking is currently disabled",
+      "onlineBookingDisabledDescription": "The specialist has temporarily paused online booking. You can browse services and available hours, but confirming a booking online is currently unavailable. Please contact the specialist directly using the details above.",
+      "portfolio": "Portfolio",
+      "services": "Services",
+      "about": "About",
+      "phone": "Phone",
+      "map": "Map",
+      "instagram": "Instagram",
+      "telegram": "Telegram",
+      "portfolioPhotoAlt": "Specialist work"
+    },
+    "steps": {
+      "selectServices": "Select a service",
+      "selectDateTime": "Select date & time",
+      "confirmBooking": "Confirmation",
+      "stepOf": "Step {current} of {total}"
+    },
+    "services": {
+      "empty": "No services available at the moment",
+      "minutesShort": "{minutes} min",
+      "hoursShort": "{hours} h",
+      "hoursMinutesShort": "{hours} h {minutes} min",
+      "details": "Details",
+      "selectedCount": "{count, plural, one {# service} other {# services}}"
+    },
+    "calendar": {
+      "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "noAvailableDates": "No available dates for booking right now",
+      "loadingSlots": "Loading available time slots...",
+      "noSlotsForDate": "No available time slots for this date",
+      "availableTime": "Available time"
+    },
+    "form": {
+      "contactDetails": "Your contact details",
+      "firstNameLabel": "First name",
+      "firstNamePlaceholder": "Enter your first name",
+      "lastNameLabel": "Last name",
+      "lastNamePlaceholder": "Enter your last name",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "+44 7700 900077",
+      "instagramLabel": "Instagram",
+      "instagramPlaceholder": "@username or profile link",
+      "telegramLabel": "Telegram",
+      "telegramPlaceholder": "@username or profile link",
+      "birthdayLabel": "Date of birth",
+      "birthdayPlaceholder": "15.05 or 15.05.1995",
+      "commentLabel": "Comment",
+      "commentPlaceholder": "Any additional notes for your visit",
+      "submit": "Book appointment",
+      "optional": "optional"
+    },
+    "summary": {
+      "total": "Total",
+      "duration": "{minutes} min",
+      "specialist": "Specialist"
+    },
+    "status": {
+      "confirmed": "Booking confirmed",
+      "pending": "Pending confirmation",
+      "completed": "Visit completed",
+      "cancelled": "Booking cancelled",
+      "rejected": "Booking declined",
+      "noShow": "No-show"
+    },
+    "success": {
+      "badge": "You're booked!",
+      "telegramCta": "Open Telegram bot",
+      "contactMaster": "Contact specialist"
+    },
+    "errors": {
+      "network": "Connection error. Please check your internet and try again.",
+      "conflict": "This time slot is no longer available. Please choose another one.",
+      "validation": "Please check the entered details.",
+      "generic": "Could not create the booking. Please try again."
+    }
+  },
+  "validation": {
+    "firstNameMin": "First name must be at least 2 characters",
+    "firstNameMax": "First name cannot exceed 100 characters",
+    "lastNameRequired": "Please enter your last name",
+    "lastNameMin": "Last name must be at least 2 characters",
+    "lastNameMax": "Last name cannot exceed 100 characters",
+    "phoneInvalid": "Invalid phone number",
+    "instagramRequired": "Please enter your Instagram",
+    "instagramInvalid": "Invalid Instagram — enter a username or profile link",
+    "telegramRequired": "Please enter your Telegram",
+    "telegramInvalid": "Invalid Telegram — enter a username or profile link",
+    "commentRequired": "Please add a comment",
+    "birthdayRequired": "Please enter your date of birth",
+    "birthdayInvalid": "Invalid date of birth"
+  },
+  "notFound": {
+    "eyebrow": "404 Error",
+    "title": "Page not found",
+    "description": "The page may have been moved or the URL was entered incorrectly.",
+    "cta": "Back to home"
+  }
+}

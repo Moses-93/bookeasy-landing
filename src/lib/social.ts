@@ -3,11 +3,6 @@ import { z } from 'zod';
 const INSTAGRAM_USERNAME_REGEX = /^[a-zA-Z0-9._]{1,30}$/;
 const TELEGRAM_USERNAME_REGEX = /^[a-zA-Z0-9_]{5,32}$/;
 
-const INSTAGRAM_REQUIRED_MESSAGE = 'Вкажіть Instagram';
-const INSTAGRAM_INVALID_MESSAGE = 'Невірний Instagram — введіть username або посилання';
-const TELEGRAM_REQUIRED_MESSAGE = 'Вкажіть Telegram';
-const TELEGRAM_INVALID_MESSAGE = 'Невірний Telegram — введіть username або посилання';
-
 const instagramPrefixes = [
   'https://instagram.com/',
   'https://www.instagram.com/',
@@ -44,7 +39,7 @@ export const instagramUsernameSchema = z.preprocess(
   normalizeHandleInput,
   z
     .templateLiteral([z.enum(instagramPrefixes), z.string().regex(INSTAGRAM_USERNAME_REGEX)], {
-      error: INSTAGRAM_INVALID_MESSAGE,
+      error: 'validation.instagramInvalid',
     })
     .transform((val) => val.replace(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/?|^@/, ''))
     .nullable()
@@ -55,7 +50,7 @@ export const telegramUsernameSchema = z.preprocess(
   normalizeHandleInput,
   z
     .templateLiteral([z.enum(telegramPrefixes), z.string().regex(TELEGRAM_USERNAME_REGEX)], {
-      error: TELEGRAM_INVALID_MESSAGE,
+      error: 'validation.telegramInvalid',
     })
     .transform((val) => val.replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/?|^@/, ''))
     .nullable()
@@ -64,10 +59,10 @@ export const telegramUsernameSchema = z.preprocess(
 
 export const requiredInstagramUsernameSchema = instagramUsernameSchema.refine(
   (v): v is string => Boolean(v),
-  { error: INSTAGRAM_REQUIRED_MESSAGE }
+  { error: 'validation.instagramRequired' }
 );
 
 export const requiredTelegramUsernameSchema = telegramUsernameSchema.refine(
   (v): v is string => Boolean(v),
-  { error: TELEGRAM_REQUIRED_MESSAGE }
+  { error: 'validation.telegramRequired' }
 );

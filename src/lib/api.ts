@@ -27,35 +27,47 @@ function toQueryString<Op extends keyof operations>(params: QueryOf<Op>): string
   return `?${search.toString()}`;
 }
 
+export type ApiErrorCode = 'network' | 'conflict' | 'validation' | 'generic';
+
 export class ApiError extends Error {
   readonly statusCode: number;
+  readonly errorCode: ApiErrorCode;
+  readonly hasServerMessage: boolean;
   readonly response?: unknown;
 
-  constructor(message: string, statusCode: number, response?: unknown) {
+  constructor(
+    message: string,
+    statusCode: number,
+    response?: unknown,
+    errorCode: ApiErrorCode = 'generic',
+    hasServerMessage = false
+  ) {
     super(message);
     this.name = 'ApiError';
     this.statusCode = statusCode;
+    this.errorCode = errorCode;
+    this.hasServerMessage = hasServerMessage;
     this.response = response;
   }
 }
 
 export class ValidationError extends ApiError {
-  constructor(message: string, response?: unknown) {
-    super(message, 422, response);
+  constructor(message: string, response?: unknown, hasServerMessage = false) {
+    super(message, 422, response, 'validation', hasServerMessage);
     this.name = 'ValidationError';
   }
 }
 
 export class NotFoundError extends ApiError {
   constructor(message: string, response?: unknown) {
-    super(message, 404, response);
+    super(message, 404, response, 'generic');
     this.name = 'NotFoundError';
   }
 }
 
 export class ConflictError extends ApiError {
-  constructor(message: string, response?: unknown) {
-    super(message, 409, response);
+  constructor(message: string, response?: unknown, hasServerMessage = false) {
+    super(message, 409, response, 'conflict', hasServerMessage);
     this.name = 'ConflictError';
   }
 }
@@ -111,7 +123,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     if (networkError instanceof ApiError) {
       throw networkError;
     }
-    throw new ApiError('Помилка мережі', 0, networkError);
+    throw new ApiError('Network error', 0, networkError, 'network', false);
   }
 
   if (!response.ok) {
@@ -127,34 +139,31 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
     const responseData = (await response.json().catch(() => null)) as ApiErrorData | null;
     const detail = responseData?.detail;
-    const message =
+    const serverMessage =
       responseData?.message ||
       (typeof detail === 'string' ? detail : undefined) ||
       (Array.isArray(detail)
         ? detail.map((d: ValidationDetail) => `${d.loc.join('.')}: ${d.msg}`).join('; ')
-        : undefined) ||
-      response.statusText;
+        : undefined);
+    const hasServerMessage = Boolean(serverMessage);
+    const message = serverMessage || response.statusText;
 
     const status = response.status;
 
     if (status === 409) {
-      throw new ConflictError(
-        message || 'Цей час уже зайнятий. Будь ласка, оберіть інший.',
-        responseData
-      );
+      throw new ConflictError(message || 'Conflict', responseData, hasServerMessage);
     }
 
     if (status === 400 || status === 422) {
-      throw new ValidationError(
-        message || 'Будь ласка, перевірте коректність введених даних.',
-        responseData
-      );
+      throw new ValidationError(message || 'Validation error', responseData, hasServerMessage);
     }
 
     throw new ApiError(
-      'Не вдалося створити бронювання. Будь ласка, спробуйте ще раз або зверніться до підтримки.',
+      message || 'Request failed',
       status,
-      responseData
+      responseData,
+      'generic',
+      hasServerMessage
     );
   }
 

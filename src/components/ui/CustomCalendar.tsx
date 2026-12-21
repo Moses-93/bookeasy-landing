@@ -15,8 +15,10 @@ import {
   startOfWeek,
   subMonths,
 } from 'date-fns';
-import { uk } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
+
+import { getDateFnsLocale, type Locale } from '@/i18n/config';
 
 interface CustomCalendarProps {
   value: string | null; // "yyyy-MM-dd"
@@ -33,6 +35,10 @@ const CustomCalendar: React.FC<CustomCalendarProps> = ({
   className = '',
   compact = true,
 }) => {
+  const locale = useLocale() as Locale;
+  const t = useTranslations('booking.calendar');
+  const weekdays = t.raw('weekdays') as string[];
+  const dateFnsLocale = getDateFnsLocale(locale);
   const [currentMonth, setCurrentMonth] = useState(() => {
     const initialIso = value || availableDates[0];
     return parseISO(initialIso);
@@ -75,7 +81,7 @@ const CustomCalendar: React.FC<CustomCalendarProps> = ({
           <ChevronLeft size={compact ? 18 : 16} />
         </button>
         <span className={titleClass}>
-          {format(currentMonth, compact ? 'LLLL yyyy' : 'LLLL yyyy', { locale: uk })}
+          {format(currentMonth, 'LLLL yyyy', { locale: dateFnsLocale })}
         </span>
         <button
           type="button"
@@ -87,7 +93,7 @@ const CustomCalendar: React.FC<CustomCalendarProps> = ({
 
       {/* Week Days */}
       <div className={`mb-2 grid grid-cols-7 text-center ${compact ? '' : 'gap-1'}`}>
-        {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map((day) => (
+        {weekdays.map((day) => (
           <div key={day} className={weekdayClass}>
             {day}
           </div>

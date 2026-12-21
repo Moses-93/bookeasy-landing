@@ -2,10 +2,16 @@
 
 import { useState } from 'react';
 
-import { MARKETING_COPY } from './copy';
+import { useTranslations } from 'next-intl';
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
 
 export const FAQ = () => {
-  const { eyebrow, hero, items } = MARKETING_COPY.faq;
+  const t = useTranslations('landing.faq');
+  const items = t.raw('items') as FaqItem[];
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggle = (index: number) => {
@@ -16,10 +22,10 @@ export const FAQ = () => {
     <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-8 sm:py-10 lg:py-12">
       <div className="mb-8 text-center md:mb-12">
         <p className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:text-xs">
-          {eyebrow}
+          {t('eyebrow')}
         </p>
         <h2 className="font-display mx-auto mb-4 max-w-2xl text-3xl font-semibold tracking-tight text-[#2C050C] sm:text-4xl md:text-5xl">
-          {hero}
+          {t('hero')}
         </h2>
       </div>
 

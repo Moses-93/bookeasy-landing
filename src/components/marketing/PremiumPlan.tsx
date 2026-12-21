@@ -95,8 +95,11 @@ export function PremiumPlan() {
 
               {hasOldPrice ? (
                 <div className="mb-1 text-base font-medium text-[#4b5563]">
+                  <span className="mr-2 text-[11px] tracking-wider text-[#6b7280] uppercase">
+                    {t('wasPrice')}
+                  </span>
                   <span className="line-through">
-                    {oldPrice} {currencyLabel} {isYearly ? t('perYear') : t('perMonth')}
+                    {oldPrice} {currencyLabel}/{isYearly ? t('perYear') : t('perMonth')}
                   </span>
                 </div>
               ) : null}
@@ -110,14 +113,16 @@ export function PremiumPlan() {
                     {currencyLabel}
                   </span>
                   <span className="text-[10px] leading-none font-semibold tracking-widest text-[#4b5563] uppercase">
-                    {isYearly ? t('perYear') : t('perMonth')}
+                    /{isYearly ? t('perYear') : t('perMonth')}
                   </span>
                 </div>
               </div>
 
               {savings !== null && savings > 0 ? (
                 <p className="mt-1 text-sm font-semibold text-emerald-700">
-                  {t('savingsNote', { amount: `${formatAmount(savings)} ${currencyLabel}` })}
+                  {isYearly
+                    ? t('savingsYearly', { amount: `${formatAmount(savings)} ${currencyLabel}` })
+                    : t('savingsMonthly', { amount: `${formatAmount(savings)} ${currencyLabel}` })}
                 </p>
               ) : null}
 

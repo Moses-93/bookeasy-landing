@@ -23,6 +23,7 @@
     "actions": {
       "close": "Close",
       "back": "Back",
+      "next": "Next",
       "continue": "Continue"
     }
   },
@@ -211,11 +212,13 @@
   "pricing": {
     "monthly": "Monthly",
     "yearly": "Yearly",
-    "perMonth": "/ mo",
-    "perYear": "/ yr",
-    "freeMonthsBadge": "+{count, plural, one {# month} other {# months}} free",
-    "discountBadge": "-{percent}%",
-    "savingsNote": "Save {amount} per year",
+    "perMonth": "mo",
+    "perYear": "yr",
+    "freeMonthsBadge": "{count, plural, one {# month} other {# months}} free",
+    "discountBadge": "-{percent}% for early adopters",
+    "wasPrice": "Was",
+    "savingsYearly": "Save {amount} per year",
+    "savingsMonthly": "Save {amount} per month",
     "planDescription": "All BOOKEASY features with no limits",
     "cta": "Try for free",
     "trialNote": "Start a 7-day free trial. Cancel anytime.",
@@ -266,7 +269,7 @@
       "portfolio": "Portfolio",
       "services": "Services",
       "about": "About",
-      "phone": "Phone",
+      "call": "Call",
       "map": "Map",
       "instagram": "Instagram",
       "telegram": "Telegram",
@@ -284,6 +287,7 @@
       "hoursShort": "{hours} h",
       "hoursMinutesShort": "{hours} h {minutes} min",
       "details": "Details",
+      "closeDetails": "Close service details",
       "selectedCount": "{count, plural, one {# service} other {# services}}"
     },
     "calendar": {
@@ -291,6 +295,8 @@
       "prevMonth": "Previous month",
       "nextMonth": "Next month",
       "noAvailableDates": "No available dates for booking right now",
+      "noAvailableDatesDescription": "The specialist currently has no available slots in the schedule. Please check back later or contact the specialist directly to book.",
+      "selectDatePrompt": "Select a date in the calendar",
       "loadingSlots": "Loading available time slots...",
       "noSlotsForDate": "No available time slots for this date",
       "availableTime": "Available time"
@@ -321,6 +327,7 @@
     },
     "status": {
       "confirmed": "Booking confirmed",
+      "confirmedSubtitle": "Your visit details have been saved",
       "pending": "Pending confirmation",
       "completed": "Visit completed",
       "cancelled": "Booking cancelled",
@@ -329,12 +336,14 @@
     },
     "success": {
       "badge": "You're booked!",
+      "telegramTitle": "Get notifications in Telegram",
+      "telegramDescription": "Track your visits, get timely reminders, and manage bookings in one tap.",
       "telegramCta": "Open Telegram bot",
       "contactMaster": "Contact specialist"
     },
     "errors": {
-      "network": "Connection error. Please check your internet and try again.",
-      "conflict": "This time slot is no longer available. Please choose another one.",
+      "network": "Network error",
+      "conflict": "This time slot is already taken. Please choose another one.",
       "validation": "Please check the entered details.",
       "generic": "Could not create the booking. Please try again."
     }

@@ -51,7 +51,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
         list.push({
           icon: Phone,
           href: `tel:${parsedPhone.data}`,
-          label: t('storefront.phone'),
+          label: t('storefront.call'),
         });
       }
     }
@@ -163,8 +163,11 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
         <section className="overflow-hidden rounded-2xl border border-sky-200/50 bg-sky-50/40 p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
           <div>
             <h2 className="text-sm font-semibold text-zinc-950 sm:text-base">
-              {t('success.telegramCta')}
+              {t('success.telegramTitle')}
             </h2>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+              {t('success.telegramDescription')}
+            </p>
           </div>
 
           <a
@@ -173,7 +176,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
             rel="noopener noreferrer"
             className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0088cc] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,136,204,0.25)] transition-all hover:bg-[#0077b5] active:scale-[0.98]">
             <Send className="h-4 w-4" />
-            <span>{t('storefront.telegram')}</span>
+            <span>{t('success.telegramCta')}</span>
           </a>
         </section>
       ) : null}

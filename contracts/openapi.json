@@ -10,7 +10,7 @@
       "url": "https://bookeasy.com.ua/",
       "email": "bookeasy.ua@gmail.com"
     },
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "servers": [
     {
@@ -1498,6 +1498,13 @@
               "Europe/Kyiv"
             ]
           },
+          "language": {
+            "$ref": "#/components/schemas/Language",
+            "description": "ISO 639-1 language code",
+            "examples": [
+              "uk"
+            ]
+          },
           "services": {
             "items": {
               "$ref": "#/components/schemas/BookedServiceSchema"
@@ -1604,6 +1611,7 @@
           "masterContact",
           "masterToken",
           "timezone",
+          "language",
           "services",
           "price",
           "currency",

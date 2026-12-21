@@ -323,7 +323,7 @@ const BookingFlow: React.FC<BookingFlowProps> = ({
                     type="button"
                     onClick={handleNext}
                     className="flex h-[52px] flex-1 items-center justify-center rounded-2xl bg-zinc-950 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition-all duration-200 hover:bg-zinc-800 active:scale-[0.98] sm:text-base">
-                    {tCommon('actions.continue')}
+                    {tCommon('actions.next')}
                   </button>
                 </div>
               ) : (

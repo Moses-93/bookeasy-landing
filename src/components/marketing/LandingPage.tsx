@@ -138,7 +138,10 @@ const LandingPage = () => {
               className="font-display max-w-4xl text-center text-4xl leading-[1.05] font-semibold tracking-tight text-[#2C050C] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
               {t.rich('hero', {
                 italic: (chunks) => (
-                  <span className="font-display font-medium text-[#2C050C] italic">{chunks}</span>
+                  <>
+                    <br className="hidden sm:block" />
+                    <span className="font-display font-medium text-[#2C050C] italic">{chunks}</span>
+                  </>
                 ),
               })}
             </ScrollReveal>

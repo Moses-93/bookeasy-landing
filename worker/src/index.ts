@@ -11,6 +11,8 @@ const VERCEL_EXACT: ReadonlySet<string> = new Set([
   '/robots.txt',
   '/favicon.svg',
   '/og-image.png',
+  '/badges/app-store-uk.svg',
+  '/badges/app-store-en.svg',
   '/bookeasy-logo-180.png',
   '/bookeasy-logo-192.png',
   '/bookeasy-logo-512.png',

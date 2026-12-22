@@ -4,9 +4,31 @@ import { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
+import { APP_STORE_URL } from '@/lib/app-store';
+
 interface FaqItem {
   question: string;
   answer: string;
+}
+
+function renderFaqAnswer(answer: string) {
+  const marker = 'App Store';
+  const index = answer.indexOf(marker);
+  if (index === -1) return answer;
+
+  return (
+    <>
+      {answer.slice(0, index)}
+      <a
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-foreground focus-visible:outline-ring rounded-sm underline underline-offset-4 transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2">
+        {marker}
+      </a>
+      {answer.slice(index + marker.length)}
+    </>
+  );
 }
 
 export const FAQ = () => {
@@ -89,7 +111,7 @@ export const FAQ = () => {
                 }}>
                 <div style={{ minHeight: 0 }}>
                   <p className="text-muted-foreground px-6 pb-5 text-sm leading-relaxed sm:text-base">
-                    {item.answer}
+                    {renderFaqAnswer(item.answer)}
                   </p>
                 </div>
               </div>

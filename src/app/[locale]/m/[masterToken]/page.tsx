@@ -88,6 +88,7 @@ export default async function MasterPage({ params }: PageProps) {
     profile,
     services,
     activeLocale: locale,
+    defaultLocale: masterLocale,
     messages,
   });
 

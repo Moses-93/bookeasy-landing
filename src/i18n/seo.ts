@@ -1,6 +1,15 @@
 import { TZDate } from '@date-fns/tz';
 import { format } from 'date-fns';
 
+import {
+  APP_STORE_ID,
+  APP_STORE_MIN_OS,
+  APP_STORE_NAME,
+  APP_STORE_URL,
+  APPLE_DEVELOPER_URL,
+  SOCIAL_LINKS,
+} from '@/lib/app-store';
+import { PRICING_PLANS } from '@/lib/pricing';
 import type { IPublicBooking, IPublicMasterProfile, IService } from '@/lib/types';
 
 import { getAlternateLocale, getDateFnsLocale, type Locale, LOCALE_META } from './config';
@@ -11,10 +20,69 @@ import type { Metadata } from 'next';
 
 const SITE_URL = 'https://bookeasy.com.ua';
 
-export function buildLandingMetadata(locale: Locale, messages: Messages): Metadata {
+const DEFAULT_OG_IMAGE = {
+  url: '/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'BOOKEASY',
+} as const;
+
+function resolveMasterCanonicalUrl(
+  masterToken: string,
+  activeLocale: Locale,
+  defaultLocale: Locale
+): string {
+  const ukUrl = `${SITE_URL}/m/${masterToken}`;
+  const enUrl = `${SITE_URL}/en/m/${masterToken}`;
+  return defaultLocale === 'en' ? enUrl : activeLocale === 'uk' ? ukUrl : enUrl;
+}
+
+const APP_SCREENSHOTS = [
+  `${SITE_URL}/day-calendar.png`,
+  `${SITE_URL}/online-section.png`,
+  `${SITE_URL}/booking-details.png`,
+  `${SITE_URL}/client-summary.png`,
+  `${SITE_URL}/master-storefront.png`,
+  `${SITE_URL}/master-schedule.png`,
+  `${SITE_URL}/master-services.png`,
+  `${SITE_URL}/analytics.png`,
+  `${SITE_URL}/master-expenses.png`,
+];
+
+function buildAppOffers() {
+  const activePlans = PRICING_PLANS.filter((plan) => plan.is_active && plan.is_public);
+  const prices = activePlans.map((plan) => Number(plan.price));
+
+  return {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'UAH',
+    lowPrice: '0',
+    highPrice: String(Math.max(0, ...prices)),
+    offerCount: activePlans.length + 1,
+    offers: [
+      { '@type': 'Offer', name: 'Trial', price: '0', priceCurrency: 'UAH' },
+      ...activePlans.map((plan) => ({
+        '@type': 'Offer',
+        name: plan.title,
+        price: String(Number(plan.price)),
+        priceCurrency: plan.currency,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: String(Number(plan.price)),
+          priceCurrency: plan.currency,
+          referenceQuantity: {
+            '@type': 'QuantitativeValue',
+            value: '1',
+            unitCode: plan.duration === 'P1Y' ? 'ANN' : 'MON',
+          },
+        },
+      })),
+    ],
+  };
+}
+
+export function buildBaseLayoutMetadata(_locale: Locale, messages: Messages): Metadata {
   const m = messages.metadata;
-  const altLocale = getAlternateLocale(locale);
-  const canonicalUrl = locale === routing.defaultLocale ? SITE_URL : `${SITE_URL}/${locale}`;
 
   return {
     title: {
@@ -27,6 +95,15 @@ export function buildLandingMetadata(locale: Locale, messages: Messages): Metada
       icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
       apple: '/bookeasy-logo-180.png',
     },
+  };
+}
+
+export function buildLandingMetadata(locale: Locale, messages: Messages): Metadata {
+  const m = messages.metadata;
+  const altLocale = getAlternateLocale(locale);
+  const canonicalUrl = locale === routing.defaultLocale ? SITE_URL : `${SITE_URL}/${locale}`;
+
+  return {
     openGraph: {
       type: 'website',
       locale: LOCALE_META[locale].ogLocale,
@@ -35,14 +112,7 @@ export function buildLandingMetadata(locale: Locale, messages: Messages): Metada
       title: m.ogTitle,
       description: m.siteDescription,
       url: canonicalUrl,
-      images: [
-        {
-          url: '/og-image.png',
-          width: 1200,
-          height: 630,
-          alt: 'BOOKEASY',
-        },
-      ],
+      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
@@ -62,8 +132,41 @@ export function buildLandingMetadata(locale: Locale, messages: Messages): Metada
         'x-default': SITE_URL,
       },
     },
-    other: {
-      'geo.region': 'UA',
+    itunes: {
+      appId: APP_STORE_ID,
+    },
+  };
+}
+
+export function buildLegalMetadata(params: {
+  path: string;
+  title: string;
+  description: string;
+}): Metadata {
+  const { path, title, description } = params;
+  const fullTitle = `${title} — BOOKEASY`;
+  const url = `${SITE_URL}${path}`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      type: 'website',
+      locale: LOCALE_META.uk.ogLocale,
+      siteName: 'BOOKEASY',
+      title: fullTitle,
+      description,
+      url,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -80,7 +183,7 @@ export function buildMasterMetadata(params: {
 
   const ukUrl = `${SITE_URL}/m/${masterToken}`;
   const enUrl = `${SITE_URL}/en/m/${masterToken}`;
-  const canonicalUrl = defaultLocale === 'en' ? enUrl : activeLocale === 'uk' ? ukUrl : enUrl;
+  const canonicalUrl = resolveMasterCanonicalUrl(masterToken, activeLocale, defaultLocale);
   const languages: Record<string, string> =
     defaultLocale === 'en'
       ? {
@@ -139,7 +242,10 @@ export function buildBookingMetadata(params: {
     .replace('{date}', formattedDate)
     .replace('{time}', formattedTime);
 
-  const pageUrl = `${SITE_URL}/${activeLocale}/b/${bookingToken}`;
+  const pageUrl =
+    activeLocale === routing.defaultLocale
+      ? `${SITE_URL}/b/${bookingToken}`
+      : `${SITE_URL}/${activeLocale}/b/${bookingToken}`;
   const imageUrl = booking.masterAvatarUrl || `${SITE_URL}/og-image.png`;
 
   return {
@@ -167,8 +273,9 @@ export function buildBookingMetadata(params: {
 }
 
 export function buildLandingJsonLd(locale: Locale, messages: Messages): Record<string, unknown> {
-  const pageUrl = locale === routing.defaultLocale ? `${SITE_URL}/` : `${SITE_URL}/${locale}`;
+  const pageUrl = locale === routing.defaultLocale ? SITE_URL : `${SITE_URL}/${locale}`;
   const inLanguage = LOCALE_META[locale].bcp47;
+  const appOffers = buildAppOffers();
 
   return {
     '@context': 'https://schema.org',
@@ -180,17 +287,17 @@ export function buildLandingJsonLd(locale: Locale, messages: Messages): Record<s
         legalName: 'ФОП Мойсеєнко Андрій Вікторович',
         alternateName: ['bookeasy', 'Book Easy', 'БукІзі'],
         brand: { '@type': 'Brand', name: 'BOOKEASY' },
-        url: `${SITE_URL}/`,
+        url: SITE_URL,
         logo: { '@type': 'ImageObject', url: `${SITE_URL}/bookeasy-logo-512.png` },
         description: messages.landing.jsonLd.description,
         areaServed: { '@type': 'Country', name: 'Ukraine' },
-        email: 'bookeasy.ua@gmail.com',
-        sameAs: ['https://www.instagram.com/bookeasy.ua', 'https://t.me/BookEasyAppBot'],
+        email: SOCIAL_LINKS.supportEmail,
+        sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.telegram, APPLE_DEVELOPER_URL],
         contactPoint: [
           {
             '@type': 'ContactPoint',
             contactType: 'customer support',
-            email: 'bookeasy.ua@gmail.com',
+            email: SOCIAL_LINKS.supportEmail,
             availableLanguage: [...routing.locales],
           },
         ],
@@ -198,7 +305,7 @@ export function buildLandingJsonLd(locale: Locale, messages: Messages): Record<s
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
+        url: SITE_URL,
         name: 'BOOKEASY',
         publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage: ['uk-UA', 'en-GB'],
@@ -210,7 +317,7 @@ export function buildLandingJsonLd(locale: Locale, messages: Messages): Record<s
         name: messages.metadata.siteTitleDefault,
         description: messages.landing.jsonLd.description,
         isPartOf: { '@id': `${SITE_URL}/#website` },
-        about: { '@id': `${SITE_URL}/#app` },
+        about: [{ '@id': `${SITE_URL}/#app` }, { '@id': `${SITE_URL}/#ios-app` }],
         publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage,
       },
@@ -224,75 +331,32 @@ export function buildLandingJsonLd(locale: Locale, messages: Messages): Record<s
         url: SITE_URL,
         description: messages.landing.jsonLd.description,
         image: `${SITE_URL}/og-image.png`,
-        screenshot: [
-          `${SITE_URL}/day-calendar.png`,
-          `${SITE_URL}/online-section.png`,
-          `${SITE_URL}/booking-details.png`,
-          `${SITE_URL}/client-summary.png`,
-          `${SITE_URL}/master-storefront.png`,
-          `${SITE_URL}/master-schedule.png`,
-          `${SITE_URL}/master-services.png`,
-          `${SITE_URL}/analytics.png`,
-          `${SITE_URL}/master-expenses.png`,
-        ],
+        screenshot: APP_SCREENSHOTS,
         featureList: messages.landing.jsonLd.featureList,
         author: { '@id': `${SITE_URL}/#organization` },
         publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage: ['uk-UA', 'en-GB'],
-        offers: {
-          '@type': 'AggregateOffer',
-          priceCurrency: 'UAH',
-          lowPrice: '0',
-          highPrice: '2250',
-          offerCount: 3,
-          offers: [
-            { '@type': 'Offer', name: 'Trial', price: '0', priceCurrency: 'UAH' },
-            {
-              '@type': 'Offer',
-              name: 'Care',
-              price: '225',
-              priceCurrency: 'UAH',
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: '225',
-                priceCurrency: 'UAH',
-                referenceQuantity: { '@type': 'QuantitativeValue', value: '1', unitCode: 'MON' },
-              },
-            },
-            {
-              '@type': 'Offer',
-              name: 'Care',
-              price: '2250',
-              priceCurrency: 'UAH',
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: '2250',
-                priceCurrency: 'UAH',
-                referenceQuantity: { '@type': 'QuantitativeValue', value: '1', unitCode: 'ANN' },
-              },
-            },
-          ],
-        },
+        offers: appOffers,
       },
       {
-        '@type': 'WebPage',
-        '@id': `${SITE_URL}/terms`,
-        url: `${SITE_URL}/terms`,
-        name: 'Умови використання — BOOKEASY',
-        description: 'Умови використання сервісу BOOKEASY.',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
+        '@type': 'MobileApplication',
+        '@id': `${SITE_URL}/#ios-app`,
+        name: APP_STORE_NAME,
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'Appointment Scheduling Software',
+        operatingSystem: APP_STORE_MIN_OS,
+        url: APP_STORE_URL,
+        downloadUrl: APP_STORE_URL,
+        installUrl: APP_STORE_URL,
+        sameAs: [APP_STORE_URL],
+        description: messages.landing.jsonLd.description,
+        image: `${SITE_URL}/og-image.png`,
+        screenshot: APP_SCREENSHOTS,
+        featureList: messages.landing.jsonLd.featureList,
+        author: { '@id': `${SITE_URL}/#organization` },
         publisher: { '@id': `${SITE_URL}/#organization` },
-        inLanguage: 'uk-UA',
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${SITE_URL}/privacy-policy`,
-        url: `${SITE_URL}/privacy-policy`,
-        name: 'Політика конфіденційності — BOOKEASY',
-        description: 'Політика конфіденційності сервісу BOOKEASY.',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        inLanguage: 'uk-UA',
+        inLanguage: ['uk-UA', 'en-GB'],
+        offers: appOffers,
       },
       {
         '@type': 'FAQPage',
@@ -314,10 +378,11 @@ export function buildMasterJsonLd(params: {
   profile: IPublicMasterProfile;
   services: IService[];
   activeLocale: Locale;
+  defaultLocale: Locale;
   messages: Messages;
 }): Record<string, unknown> {
-  const { masterToken, profile, services, activeLocale, messages } = params;
-  const currentUrl = `${SITE_URL}/${activeLocale}/m/${masterToken}`;
+  const { masterToken, profile, services, activeLocale, defaultLocale, messages } = params;
+  const currentUrl = resolveMasterCanonicalUrl(masterToken, activeLocale, defaultLocale);
 
   let priceRange: string | undefined;
   if (services.length > 0) {

@@ -9,7 +9,7 @@ import { HeartHandshake, Menu, ShieldBan, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { FAQ, PremiumPlan, SocialProof, WhoIsItFor } from '@/components/marketing';
-import { Brand, Footer, ScrollReveal } from '@/components/ui';
+import { AppStoreBadge, Brand, Footer, ScrollReveal } from '@/components/ui';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import type { Locale } from '@/i18n/config';
 
@@ -155,18 +155,21 @@ const LandingPage = () => {
               trigger="mount"
               y={20}
               delay={0.4}
-              className="mt-10 flex w-full flex-col items-center gap-4 sm:mt-12">
+              className="mt-10 flex w-full flex-col items-center sm:mt-12 sm:flex-row sm:flex-wrap sm:justify-center">
               <Link
                 href="/register"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 flex w-full items-center justify-center gap-3 rounded-xl px-10 py-4 text-base font-semibold shadow-sm transition-all duration-300 hover:shadow-md sm:w-auto">
+                className="bg-primary text-primary-foreground hover:bg-primary/90 order-1 flex h-12 w-full items-center justify-center gap-3 rounded-xl px-8 text-base font-semibold shadow-sm transition-all duration-300 hover:shadow-md sm:w-auto">
                 {t('primaryCta')}
                 <span className="text-xl font-light">→</span>
               </Link>
-              <p className="text-accent-foreground mt-2 flex items-center gap-2 font-mono text-[10px] tracking-wider uppercase sm:text-xs">
+              <p className="text-accent-foreground order-2 mt-3.5 flex items-center justify-center gap-2 font-sans text-xs sm:order-3 sm:mt-4 sm:basis-full sm:text-sm">
                 <span>{t('heroTrialFree')}</span>
                 <span className="text-accent-foreground/40">•</span>
                 <span>{t('heroNoCard')}</span>
               </p>
+              <div className="order-3 mt-6 flex items-center sm:order-2 sm:mt-0 sm:ml-3">
+                <AppStoreBadge surface="light" size="lg" />
+              </div>
             </ScrollReveal>
           </div>
         </section>

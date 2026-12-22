@@ -54,8 +54,8 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({
   const tCommon = useTranslations('common.footer');
 
   const contactFormSchema = React.useMemo(
-    () => createContactFormSchema(customization?.formFields),
-    [customization?.formFields]
+    () => createContactFormSchema(customization?.formFields, defaultCountry),
+    [customization?.formFields, defaultCountry]
   );
 
   const form = useForm<IClientFormInput, unknown, IClientFormData>({

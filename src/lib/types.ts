@@ -1,6 +1,7 @@
+import { type CountryCode } from 'libphonenumber-js';
 import { z } from 'zod';
 
-import { phoneNumberSchema } from './phone';
+import { createPhoneNumberSchema, phoneNumberSchema } from './phone';
 import {
   instagramUsernameSchema,
   requiredInstagramUsernameSchema,
@@ -75,7 +76,10 @@ export const birthdaySchema = z
     return { day: parts[0], month: parts[1], year: parts.length === 3 ? parts[2] : null };
   });
 
-export const createContactFormSchema = (formFields?: IFormField[] | null) => {
+export const createContactFormSchema = (
+  formFields?: IFormField[] | null,
+  defaultCountry?: CountryCode
+) => {
   const fields = formFields ?? DEFAULT_FORM_FIELDS;
   const lastNameField = fields.find((f) => f.type === 'last_name');
   const instagramField = fields.find((f) => f.type === 'instagram');
@@ -117,7 +121,7 @@ export const createContactFormSchema = (formFields?: IFormField[] | null) => {
               .max(100, 'validation.lastNameMax')
               .nullable()
           ),
-    phoneNumber: phoneNumberSchema,
+    phoneNumber: createPhoneNumberSchema(defaultCountry),
     instagramUsername: isInstagramRequired
       ? requiredInstagramUsernameSchema
       : instagramUsernameSchema,

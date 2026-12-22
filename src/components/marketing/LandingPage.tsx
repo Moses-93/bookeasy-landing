@@ -255,7 +255,7 @@ const LandingPage = () => {
                         <div className="relative h-[320px] w-[300px] sm:h-[350px] sm:w-[350px] md:h-[500px] md:w-[480px] lg:h-[700px] lg:w-[700px]">
                           <div className="absolute top-[-25%] left-[5%] z-10 aspect-[1/2] w-[50%] transition-transform duration-700 group-hover:-translate-y-4 md:top-[-15%] md:left-[10%]">
                             <Image
-                              priority={true}
+                              preload={true}
                               src={item.additionalImages[0]}
                               alt={imageAlt}
                               fill
@@ -266,7 +266,7 @@ const LandingPage = () => {
                           </div>
                           <div className="absolute top-[0%] right-[0%] z-20 aspect-[1/2] w-[60%] transition-transform duration-700 group-hover:-translate-y-4 md:top-[5%] md:right-[5%] md:w-[55%]">
                             <Image
-                              priority={true}
+                              preload={true}
                               src={item.image}
                               alt={imageAlt}
                               fill
@@ -284,7 +284,7 @@ const LandingPage = () => {
                         <div className="relative h-[300px] w-[320px] sm:h-[350px] sm:w-[400px] md:h-[450px] md:w-[500px] lg:h-[650px] lg:w-[700px]">
                           <div className="absolute top-[-25%] right-[2%] z-10 aspect-[1/2] w-[45%] rotate-[5deg] transition-transform duration-700 group-hover:translate-x-4 group-hover:-translate-y-4 group-hover:rotate-[8deg] md:top-[-15%] md:right-[8%] md:w-[40%]">
                             <Image
-                              priority={true}
+                              preload={true}
                               src={item.additionalImages[0]}
                               alt={imageAlt}
                               fill
@@ -295,7 +295,7 @@ const LandingPage = () => {
                           </div>
                           <div className="absolute top-[-10%] left-0 z-20 aspect-[1/2] w-[65%] -rotate-[3deg] transition-transform duration-700 group-hover:-translate-x-4 group-hover:-translate-y-4 group-hover:-rotate-[5deg] md:top-[0%] md:left-[5%] md:w-[52%]">
                             <Image
-                              priority={true}
+                              preload={true}
                               src={item.image}
                               alt={imageAlt}
                               fill
@@ -313,7 +313,7 @@ const LandingPage = () => {
                         <div className="relative h-[300px] w-[300px] sm:h-[350px] sm:w-[350px] md:h-[450px] md:w-[450px] lg:h-[550px] lg:w-[550px]">
                           <div className="absolute top-[10%] right-[5%] z-10 aspect-[3/4] w-[45%] rotate-[8deg] transition-transform duration-700 group-hover:translate-x-6 group-hover:-translate-y-4 group-hover:rotate-[12deg] md:top-[10%] md:right-[0%] md:w-[48%]">
                             <Image
-                              priority={true}
+                              preload={true}
                               src={item.additionalImages[0]}
                               alt={imageAlt}
                               fill
@@ -324,7 +324,7 @@ const LandingPage = () => {
                           </div>
                           <div className="absolute top-[45%] left-[0%] z-20 aspect-[4/3] w-[50%] -rotate-[6deg] transition-transform duration-700 group-hover:-translate-x-6 group-hover:translate-y-2 group-hover:-rotate-[10deg] md:top-[45%] md:left-[0%] md:w-[55%]">
                             <Image
-                              priority={true}
+                              preload={true}
                               src={item.additionalImages[1] ?? item.additionalImages[0]}
                               alt={imageAlt}
                               fill
@@ -335,7 +335,7 @@ const LandingPage = () => {
                           </div>
                           <div className="absolute top-[0%] left-[25%] z-30 aspect-[1/2] w-[50%] rotate-0 transition-transform duration-700 group-hover:-translate-y-4 md:top-[0%] md:left-[22%] md:w-[58%]">
                             <Image
-                              priority={true}
+                              preload={true}
                               src={item.image}
                               alt={imageAlt}
                               fill

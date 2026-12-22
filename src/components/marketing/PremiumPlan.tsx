@@ -36,13 +36,13 @@ export function PremiumPlan() {
     <div className="mx-auto w-full max-w-4xl space-y-4 sm:space-y-6">
       {showToggle ? (
         <div className="mb-2 flex justify-center sm:mb-4">
-          <div className="inline-flex items-center rounded-full bg-[#f3f4f6] p-1">
+          <div className="bg-muted inline-flex items-center rounded-full p-1">
             <button
               onClick={() => setBillingCycle('month')}
               className={`rounded-full px-6 py-2 text-sm font-semibold transition-all duration-200 ${
                 billingCycle === 'month'
-                  ? 'bg-white text-[#121212] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.08)]'
-                  : 'text-[#4b5563] hover:text-[#121212]'
+                  ? 'bg-card text-foreground shadow-[0_2px_8px_-2px_rgba(0,0,0,0.08)]'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}>
               {t('monthly')}
             </button>
@@ -50,8 +50,8 @@ export function PremiumPlan() {
               onClick={() => setBillingCycle('year')}
               className={`rounded-full px-6 py-2 text-sm font-semibold transition-all duration-200 ${
                 billingCycle === 'year'
-                  ? 'bg-white text-[#121212] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.08)]'
-                  : 'text-[#4b5563] hover:text-[#121212]'
+                  ? 'bg-card text-foreground shadow-[0_2px_8px_-2px_rgba(0,0,0,0.08)]'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}>
               {t('yearly')}
             </button>
@@ -75,27 +75,27 @@ export function PremiumPlan() {
         return (
           <div
             key={plan.id}
-            className="flex w-full flex-col overflow-hidden rounded-[32px] border border-[#e7e7e7] bg-[#ffffff] shadow-[0_8px_40px_-12px_rgba(0,0,0,0.08)] md:flex-row">
-            <div className="flex w-full flex-col items-center justify-center border-b border-[#e7e7e7] px-5 pt-7 pb-6 text-center sm:px-6 sm:pt-8 sm:pb-8 md:w-5/12 md:border-r md:border-b-0 md:px-8 md:pt-12 md:pb-10">
+            className="border-border bg-card flex w-full flex-col overflow-hidden rounded-[32px] border shadow-[0_8px_40px_-12px_rgba(0,0,0,0.08)] md:flex-row">
+            <div className="border-border flex w-full flex-col items-center justify-center border-b px-5 pt-7 pb-6 text-center sm:px-6 sm:pt-8 sm:pb-8 md:w-5/12 md:border-r md:border-b-0 md:px-8 md:pt-12 md:pb-10">
               {hasDiscount ? (
                 isYearly && freeMonths !== null && freeMonths > 0 ? (
-                  <div className="mb-3 inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-bold tracking-wider text-amber-800 uppercase sm:mb-5 sm:text-xs">
+                  <div className="border-warning/25 bg-warning/10 text-warning mb-3 inline-flex items-center rounded-full border px-3 py-1 text-[10px] font-bold tracking-wider uppercase sm:mb-5 sm:text-xs">
                     {t('freeMonthsBadge', { count: freeMonths })}
                   </div>
                 ) : discountPercent !== null ? (
-                  <div className="mb-3 inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-bold tracking-wider text-emerald-700 uppercase sm:mb-5 sm:text-xs">
+                  <div className="border-success/25 bg-success/10 text-success mb-3 inline-flex items-center rounded-full border px-3 py-1 text-[10px] font-bold tracking-wider uppercase sm:mb-5 sm:text-xs">
                     {t('discountBadge', { percent: discountPercent })}
                   </div>
                 ) : null
               ) : null}
 
-              <h2 className="mb-3 text-3xl font-semibold tracking-tight text-[#121212] sm:mb-6 sm:text-4xl">
+              <h2 className="text-foreground mb-3 text-3xl font-semibold tracking-tight sm:mb-6 sm:text-4xl">
                 {plan.title || 'Premium'}
               </h2>
 
               {hasOldPrice ? (
-                <div className="mb-1 text-base font-medium text-[#4b5563]">
-                  <span className="mr-2 text-[11px] tracking-wider text-[#6b7280] uppercase">
+                <div className="text-muted-foreground mb-1 text-base font-medium">
+                  <span className="text-muted-foreground/80 mr-2 text-[11px] tracking-wider uppercase">
                     {t('wasPrice')}
                   </span>
                   <span className="line-through">
@@ -105,21 +105,21 @@ export function PremiumPlan() {
               ) : null}
 
               <div className="my-1.5 flex items-center justify-center gap-2.5 sm:my-2 sm:gap-3">
-                <span className="text-6xl leading-none font-light tracking-tighter text-[#121212] sm:text-7xl">
+                <span className="text-foreground text-6xl leading-none font-light tracking-tighter sm:text-7xl">
                   {plan.price}
                 </span>
                 <div className="mt-1.5 flex flex-col items-start justify-center gap-1 sm:mt-2 sm:gap-1.5">
-                  <span className="text-lg leading-none font-medium text-[#121212] sm:text-xl">
+                  <span className="text-foreground text-lg leading-none font-medium sm:text-xl">
                     {currencyLabel}
                   </span>
-                  <span className="text-[10px] leading-none font-semibold tracking-widest text-[#4b5563] uppercase">
+                  <span className="text-muted-foreground text-[10px] leading-none font-semibold tracking-widest uppercase">
                     /{isYearly ? t('perYear') : t('perMonth')}
                   </span>
                 </div>
               </div>
 
               {savings !== null && savings > 0 ? (
-                <p className="mt-1 text-sm font-semibold text-emerald-700">
+                <p className="text-success mt-1 text-sm font-semibold">
                   {isYearly
                     ? t('savingsYearly', { amount: `${formatAmount(savings)} ${currencyLabel}` })
                     : t('savingsMonthly', { amount: `${formatAmount(savings)} ${currencyLabel}` })}
@@ -128,25 +128,25 @@ export function PremiumPlan() {
 
               <Link
                 href={`/register?plan_id=${plan.id}`}
-                className="mt-5 flex w-full max-w-xs flex-col items-center justify-center gap-1 rounded-[12px] bg-[#121212] px-6 py-3.5 text-center font-semibold tracking-wide text-[#ffffff] transition-all duration-[200ms] ease-in-out hover:bg-[#1f1f1f] focus:ring-2 focus:ring-[#121212] focus:ring-offset-2 focus:outline-none sm:mt-8 sm:py-4">
+                className="bg-primary text-primary-foreground hover:bg-primary/90 focus:ring-ring mt-5 flex w-full max-w-xs flex-col items-center justify-center gap-1 rounded-xl px-6 py-3.5 text-center font-semibold tracking-wide transition-all duration-200 ease-in-out focus:ring-2 focus:ring-offset-2 focus:outline-none sm:mt-8 sm:py-4">
                 <span>{t('cta')}</span>
               </Link>
 
-              <p className="mt-3 text-center text-xs font-medium text-[#4b5563] sm:mt-4">
+              <p className="text-muted-foreground mt-3 text-center text-xs font-medium sm:mt-4">
                 {t('trialNote')}
               </p>
             </div>
 
-            <div className="flex w-full flex-col justify-center bg-slate-50/50 p-5 sm:p-6 md:w-7/12 md:p-8">
+            <div className="bg-muted/50 flex w-full flex-col justify-center p-5 sm:p-6 md:w-7/12 md:p-8">
               <ul className="space-y-4 sm:space-y-6 md:space-y-8">
                 {plan.featureKeys.map((featureKey) => (
                   <li key={featureKey} className="flex items-start gap-3 sm:gap-4">
-                    <Check className="mt-0.5 h-6 w-6 shrink-0 stroke-[1.5] text-[#cfcfcf]" />
+                    <Check className="text-border mt-0.5 h-6 w-6 shrink-0 stroke-[1.5]" />
                     <div className="flex flex-col text-left">
-                      <span className="mb-0.5 text-base font-semibold text-[#121212] sm:mb-1 sm:text-[17px]">
+                      <span className="text-foreground mb-0.5 text-base font-semibold sm:mb-1 sm:text-[17px]">
                         {t(`features.${featureKey}.name`)}
                       </span>
-                      <span className="mt-0.5 text-[13px] leading-relaxed text-[#5a5a5a] sm:mt-1 sm:text-[14px]">
+                      <span className="text-muted-foreground mt-0.5 text-[13px] leading-relaxed sm:mt-1 sm:text-[14px]">
                         {t(`features.${featureKey}.description`)}
                       </span>
                     </div>

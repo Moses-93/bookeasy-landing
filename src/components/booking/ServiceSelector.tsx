@@ -51,16 +51,16 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
                   onToggleService(service);
                 }
               }}
-              className={`group relative flex cursor-pointer flex-col gap-2.5 rounded-[22px] p-3.5 text-left transition-all duration-200 select-none focus-visible:ring-2 focus-visible:ring-zinc-950/30 focus-visible:outline-none sm:rounded-[24px] sm:p-5 md:h-full ${
+              className={`group focus-visible:ring-ring/30 relative flex cursor-pointer flex-col gap-2.5 rounded-[22px] p-3.5 text-left transition-all duration-200 select-none focus-visible:ring-2 focus-visible:outline-none sm:rounded-[24px] sm:p-5 md:h-full ${
                 isSelected
-                  ? 'border border-zinc-950 bg-zinc-50/40 shadow-sm ring-1 ring-zinc-950/5'
-                  : 'border border-zinc-200 bg-white shadow-sm hover:border-zinc-300 hover:shadow-md'
+                  ? 'border-primary bg-muted/40 ring-primary/5 border shadow-sm ring-1'
+                  : 'border-border bg-card hover:border-input border shadow-sm hover:shadow-md'
               }`}>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <h4
                     className={`text-[16px] font-semibold tracking-tight break-words transition-colors duration-200 ${
-                      isSelected ? 'text-zinc-950' : 'text-stone-800'
+                      isSelected ? 'text-primary' : 'text-foreground'
                     }`}>
                     {service.title}
                   </h4>
@@ -75,14 +75,14 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
                         e.stopPropagation();
                       }}
                       aria-label={`${t('details')}: ${service.title}`}
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-950/30 focus-visible:outline-none">
+                      className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/30 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none">
                       <Info size={15} />
                     </button>
                   ) : null}
                 </div>
 
                 {hasDescription ? (
-                  <p className="mt-1 line-clamp-1 text-[13px] leading-relaxed break-words text-stone-500">
+                  <p className="text-muted-foreground mt-1 line-clamp-1 text-[13px] leading-relaxed break-words">
                     {service.description}
                   </p>
                 ) : null}
@@ -92,15 +92,15 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
                 <span
                   className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                     isSelected
-                      ? 'border-zinc-950/10 bg-zinc-950/5 text-zinc-950'
-                      : 'border-zinc-200 bg-zinc-50 text-stone-500'
+                      ? 'border-primary/10 bg-primary/5 text-primary'
+                      : 'border-border bg-muted text-muted-foreground'
                   }`}>
                   <Clock size={12} />{' '}
                   {t('minutesShort', { minutes: getDurationMinutes(service.duration) })}
                 </span>
                 <span
                   className={`ml-auto block text-right text-[18px] font-semibold tracking-tight whitespace-nowrap tabular-nums transition-colors duration-200 ${
-                    isSelected ? 'text-zinc-950' : 'text-stone-800'
+                    isSelected ? 'text-primary' : 'text-foreground'
                   }`}>
                   {formatPrice(service.price, service.currency)}
                 </span>
@@ -111,7 +111,7 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
       </div>
 
       {visibleServices.length === 0 ? (
-        <div className="rounded-[24px] border border-white/80 bg-white/60 px-6 py-10 text-center text-sm text-stone-500 shadow-sm backdrop-blur-md">
+        <div className="border-border bg-card/60 text-muted-foreground rounded-[24px] border px-6 py-10 text-center text-sm shadow-sm backdrop-blur-md">
           {t('empty')}
         </div>
       ) : null}

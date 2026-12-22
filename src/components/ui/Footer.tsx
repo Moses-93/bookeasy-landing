@@ -31,31 +31,31 @@ const Footer = () => {
   const supportHref = resolveSupportHref(SUPPORT_EMAIL);
 
   return (
-    <footer className="border-t border-slate-200 bg-white px-6 py-6 sm:py-8">
+    <footer className="border-border bg-card border-t px-6 py-6 sm:py-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 sm:gap-4 md:flex-row">
         <Brand to="/" />
 
-        <p className="text-sm text-slate-500">© {currentYear} BOOKEASY</p>
+        <p className="text-muted-foreground text-sm">© {currentYear} BOOKEASY</p>
 
-        <div className="flex w-full flex-col items-center gap-2 text-sm text-slate-500 md:w-auto md:flex-row md:items-center md:gap-4">
+        <div className="text-muted-foreground flex w-full flex-col items-center gap-2 text-sm md:w-auto md:flex-row md:items-center md:gap-4">
           {INSTAGRAM_URL ? (
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer noopener"
-              className="text-center hover:text-slate-900">
+              className="hover:text-foreground text-center">
               Instagram
             </a>
           ) : null}
           {supportHref ? (
-            <a href={supportHref} className="text-center hover:text-slate-900">
+            <a href={supportHref} className="hover:text-foreground text-center">
               {t('support')}
             </a>
           ) : null}
-          <Link href="/terms" className="text-center hover:text-slate-900">
+          <Link href="/terms" className="hover:text-foreground text-center">
             {t('terms')}
           </Link>
-          <Link href="/privacy-policy" className="text-center hover:text-slate-900">
+          <Link href="/privacy-policy" className="hover:text-foreground text-center">
             {t('privacy')}
           </Link>
         </div>

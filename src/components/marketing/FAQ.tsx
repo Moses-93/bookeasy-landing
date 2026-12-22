@@ -21,10 +21,10 @@ export const FAQ = () => {
   return (
     <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-8 sm:py-10 lg:py-12">
       <div className="mb-8 text-center md:mb-12">
-        <p className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:text-xs">
+        <p className="text-accent-foreground mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase sm:text-xs">
           {t('eyebrow')}
         </p>
-        <h2 className="font-display mx-auto mb-4 max-w-2xl text-3xl font-semibold tracking-tight text-[#2C050C] sm:text-4xl md:text-5xl">
+        <h2 className="font-display text-foreground mx-auto mb-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
           {t('hero')}
         </h2>
       </div>
@@ -36,10 +36,10 @@ export const FAQ = () => {
             <div
               key={item.question}
               style={{ WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
-              className={`overflow-hidden rounded-[20px] border bg-[#FFFBFB] transition-shadow duration-300 ease-out ${
+              className={`bg-background overflow-hidden rounded-[20px] border transition-shadow duration-300 ease-out ${
                 isOpen
-                  ? 'border-[#2C050C]/15 shadow-[0_12px_24px_-10px_rgba(74,6,20,0.1)]'
-                  : 'border-[#2C050C]/5 shadow-[inset_0_2px_8px_rgba(74,6,20,0.04)] hover:-translate-y-px hover:shadow-[0_8px_16px_-8px_rgba(74,6,20,0.08)]'
+                  ? 'border-foreground/15 shadow-[0_12px_24px_-10px_rgba(74,6,20,0.1)]'
+                  : 'border-border shadow-[inset_0_2px_8px_rgba(74,6,20,0.04)] hover:-translate-y-px hover:shadow-[0_8px_16px_-8px_rgba(74,6,20,0.08)]'
               }`}>
               <button
                 id={`faq-trigger-${index}`}
@@ -47,7 +47,7 @@ export const FAQ = () => {
                 aria-controls={`faq-panel-${index}`}
                 onClick={() => toggle(index)}
                 className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left select-none">
-                <span className="text-sm leading-snug font-semibold tracking-tight text-[#2C050C] sm:text-base">
+                <span className="text-foreground text-sm leading-snug font-semibold tracking-tight sm:text-base">
                   {item.question}
                 </span>
                 <span
@@ -56,7 +56,9 @@ export const FAQ = () => {
                     transition: 'transform 0.25s ease-out',
                   }}
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                    isOpen ? 'bg-[#2B030A] text-white' : 'bg-rose-50/80 text-[#8F5E66]'
+                    isOpen
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-accent text-accent-foreground'
                   }`}
                   aria-hidden="true">
                   <svg
@@ -86,7 +88,7 @@ export const FAQ = () => {
                   overflow: 'hidden',
                 }}>
                 <div style={{ minHeight: 0 }}>
-                  <p className="px-6 pb-5 text-sm leading-relaxed text-[#5A3D42] sm:text-base">
+                  <p className="text-muted-foreground px-6 pb-5 text-sm leading-relaxed sm:text-base">
                     {item.answer}
                   </p>
                 </div>

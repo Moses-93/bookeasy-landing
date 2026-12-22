@@ -87,10 +87,10 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
     <div className="space-y-4 sm:space-y-5">
       {showSuccessBadge ? <BookingStatusBadge /> : null}
 
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
+      <section className="border-border bg-card rounded-2xl border p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100">
+            <div className="border-border bg-muted relative h-11 w-11 shrink-0 overflow-hidden rounded-full border">
               {booking.masterAvatarUrl ? (
                 <Image
                   src={booking.masterAvatarUrl}
@@ -100,17 +100,19 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
                   unoptimized
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-sm font-bold text-slate-500">
+                <div className="text-muted-foreground flex h-full w-full items-center justify-center text-sm font-bold">
                   {booking.masterName.charAt(0).toUpperCase()}
                 </div>
               )}
             </div>
 
             <div className="min-w-0">
-              <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+              <span className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
                 {t('summary.specialist')}
               </span>
-              <h4 className="truncate text-sm font-semibold text-zinc-900">{booking.masterName}</h4>
+              <h4 className="text-foreground truncate text-sm font-semibold">
+                {booking.masterName}
+              </h4>
             </div>
           </div>
 
@@ -122,7 +124,7 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-slate-50/80 text-slate-700 transition-colors hover:bg-slate-100 hover:text-zinc-950"
+                  className="border-border bg-muted/80 text-muted-foreground hover:bg-muted hover:text-foreground flex h-9 w-9 items-center justify-center rounded-full border transition-colors"
                   aria-label={item.label}
                   title={item.label}>
                   <item.icon size={16} />
@@ -133,14 +135,14 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
         </div>
 
         {contact.address ? (
-          <div className="mt-3 flex items-start gap-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+          <div className="border-border text-muted-foreground mt-3 flex items-start gap-1.5 border-t pt-3 text-xs">
+            <MapPin className="text-muted-foreground/70 mt-0.5 h-4 w-4 shrink-0" />
             {contact.googleMapsLink ? (
               <a
                 href={contact.googleMapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="leading-relaxed transition-colors hover:text-zinc-950 hover:underline">
+                className="hover:text-foreground leading-relaxed transition-colors hover:underline">
                 {contact.address}
               </a>
             ) : (
@@ -162,10 +164,10 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
       {botUrl ? (
         <section className="overflow-hidden rounded-2xl border border-sky-200/50 bg-sky-50/40 p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
           <div>
-            <h2 className="text-sm font-semibold text-zinc-950 sm:text-base">
+            <h2 className="text-foreground text-sm font-semibold sm:text-base">
               {t('success.telegramTitle')}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+            <p className="text-muted-foreground mt-1 text-xs leading-relaxed sm:text-sm">
               {t('success.telegramDescription')}
             </p>
           </div>

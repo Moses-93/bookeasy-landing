@@ -42,8 +42,8 @@ export default function LanguageSwitcher({
 
   const containerClasses =
     variant === 'floating'
-      ? 'inline-flex items-center rounded-full bg-white/85 p-0.5 text-xs font-semibold shadow-sm ring-1 ring-black/5 backdrop-blur-md'
-      : 'inline-flex items-center rounded-full bg-[#2C050C]/5 p-0.5 text-xs font-semibold ring-1 ring-[#2C050C]/10';
+      ? 'inline-flex items-center rounded-full bg-card/85 p-0.5 text-xs font-semibold shadow-sm ring-1 ring-border backdrop-blur-md'
+      : 'inline-flex items-center rounded-full bg-foreground/5 p-0.5 text-xs font-semibold ring-1 ring-border';
 
   return (
     <LayoutGroup id={pillId}>
@@ -59,7 +59,7 @@ export default function LanguageSwitcher({
               aria-current={activeLocale === locale ? 'page' : undefined}
               onClick={() => handleSelect(locale)}
               className={`relative rounded-full px-2.5 py-1 transition-colors ${
-                isActive ? 'text-white' : 'text-[#5A3D42] hover:text-[#2C050C]'
+                isActive ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}>
               {isActive ? (
                 <motion.span
@@ -69,7 +69,7 @@ export default function LanguageSwitcher({
                       ? { duration: 0 }
                       : { type: 'spring', stiffness: 500, damping: 30 }
                   }
-                  className="absolute inset-0 rounded-full bg-[#2B030A] shadow-xs"
+                  className="bg-primary absolute inset-0 rounded-full shadow-xs"
                 />
               ) : null}
               <span className="relative z-10">{LOCALE_META[locale].shortLabel}</span>

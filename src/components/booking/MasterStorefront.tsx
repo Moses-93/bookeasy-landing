@@ -58,7 +58,7 @@ export const MasterHero: React.FC<{
             unoptimized
           />
         ) : (
-          <div className="h-full w-full bg-gradient-to-tr from-orange-100/60 via-slate-100 to-slate-200" />
+          <div className="from-muted via-muted/70 to-border/60 h-full w-full bg-gradient-to-tr" />
         )}
         {topRightSlot ? <div className="absolute top-4 right-4 z-20">{topRightSlot}</div> : null}
       </div>
@@ -66,7 +66,7 @@ export const MasterHero: React.FC<{
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="relative z-10 -mt-12 mb-4 flex flex-col items-center gap-4 text-center sm:-mt-16 sm:mb-6 sm:flex-row sm:items-end sm:gap-5 sm:text-left">
           {/* Avatar */}
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white bg-zinc-100 shadow-sm sm:h-32 sm:w-32">
+          <div className="border-card bg-muted relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 shadow-sm sm:h-32 sm:w-32">
             {avatarUrl ? (
               <Image
                 src={avatarUrl}
@@ -77,7 +77,7 @@ export const MasterHero: React.FC<{
                 unoptimized
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-zinc-200 text-3xl font-bold text-zinc-500">
+              <div className="bg-muted text-muted-foreground flex h-full w-full items-center justify-center text-3xl font-bold">
                 {name.charAt(0).toUpperCase()}
               </div>
             )}
@@ -85,18 +85,18 @@ export const MasterHero: React.FC<{
 
           {/* Title & Address */}
           <div className="flex flex-1 flex-col items-center pt-1 sm:items-start sm:pt-0 sm:pb-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-[#1A1A1A] sm:text-3xl">
+            <h1 className="text-foreground text-2xl font-semibold tracking-tight sm:text-3xl">
               {name}
             </h1>
             {contact.address ? (
-              <div className="mt-1.5 flex items-center justify-center gap-1.5 text-[13px] font-medium text-stone-500 sm:justify-start">
+              <div className="text-muted-foreground mt-1.5 flex items-center justify-center gap-1.5 text-[13px] font-medium sm:justify-start">
                 <MapPin size={14} className="shrink-0" />
                 {contact.googleMapsLink ? (
                   <a
                     href={contact.googleMapsLink}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="truncate underline decoration-zinc-300 underline-offset-2 transition-colors hover:text-zinc-900">
+                    className="decoration-border hover:text-foreground truncate underline underline-offset-2 transition-colors">
                     {contact.address}
                   </a>
                 ) : (
@@ -117,7 +117,7 @@ export const MasterHero: React.FC<{
                   href={s.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/60 text-stone-600 shadow-[0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-zinc-950 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
+                  className="border-border bg-card/60 text-muted-foreground hover:bg-card hover:text-foreground flex h-10 w-10 items-center justify-center rounded-full border shadow-[0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-md transition-all duration-300 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
                   aria-label={s.label}>
                   <s.icon size={18} />
                 </a>
@@ -126,7 +126,7 @@ export const MasterHero: React.FC<{
           )}
 
           {contact.about ? (
-            <p className="mb-2 text-left text-[14px] leading-relaxed whitespace-pre-line text-stone-600">
+            <p className="text-muted-foreground mb-2 text-left text-[14px] leading-relaxed whitespace-pre-line">
               {contact.about}
             </p>
           ) : null}
@@ -166,7 +166,7 @@ export const MasterPortfolio: React.FC<{ photos: IPhoto[] }> = ({ photos }) => {
             <button
               key={photo.photoId}
               onClick={() => setSelectedIndex(index)}
-              className="group relative aspect-[3/4] w-[200px] shrink-0 cursor-zoom-in snap-start overflow-hidden rounded-2xl bg-zinc-100 transition-opacity hover:opacity-90 sm:w-[260px]">
+              className="bg-muted group relative aspect-[3/4] w-[200px] shrink-0 cursor-zoom-in snap-start overflow-hidden rounded-2xl transition-opacity hover:opacity-90 sm:w-[260px]">
               <div className="absolute inset-0 z-10 bg-black/5 opacity-0 transition-opacity group-hover:opacity-100" />
               <Image
                 src={photo.url}
@@ -186,7 +186,7 @@ export const MasterPortfolio: React.FC<{ photos: IPhoto[] }> = ({ photos }) => {
         <div className="animate-in fade-in fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 duration-200 sm:p-8">
           <button
             onClick={() => setSelectedIndex(null)}
-            className="absolute top-4 right-4 z-[101] p-3 text-zinc-400 transition-colors hover:text-white sm:top-8 sm:right-8">
+            className="absolute top-4 right-4 z-[101] p-3 text-white/70 transition-colors hover:text-white sm:top-8 sm:right-8">
             <X size={28} />
           </button>
 
@@ -229,8 +229,8 @@ export const MasterPortfolio: React.FC<{ photos: IPhoto[] }> = ({ photos }) => {
 
 export const CompactMasterHeader: React.FC<{ info: IPublicMasterProfile }> = ({ info }) => {
   return (
-    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white/95 p-3 shadow-[0_4px_12px_-8px_rgba(24,24,27,0.2)] backdrop-blur-md">
-      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-zinc-200 bg-zinc-100">
+    <div className="border-border bg-card/95 mb-6 flex items-center gap-3 rounded-2xl border p-3 shadow-[0_4px_12px_-8px_rgba(24,24,27,0.2)] backdrop-blur-md">
+      <div className="border-border bg-muted relative h-10 w-10 shrink-0 overflow-hidden rounded-full border">
         {info.avatarUrl ? (
           <Image
             src={info.avatarUrl}
@@ -240,17 +240,19 @@ export const CompactMasterHeader: React.FC<{ info: IPublicMasterProfile }> = ({ 
             unoptimized
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-sm font-bold text-zinc-500">
+          <div className="text-muted-foreground flex h-full w-full items-center justify-center text-sm font-bold">
             {info.name.charAt(0).toUpperCase()}
           </div>
         )}
       </div>
       <div className="min-w-0">
-        <h2 className="truncate text-sm leading-tight font-semibold tracking-tight text-zinc-900">
+        <h2 className="text-foreground truncate text-sm leading-tight font-semibold tracking-tight">
           {info.name}
         </h2>
         {info.contact.address ? (
-          <p className="mt-0.5 truncate text-[11px] text-zinc-500">{info.contact.address}</p>
+          <p className="text-muted-foreground mt-0.5 truncate text-[11px]">
+            {info.contact.address}
+          </p>
         ) : null}
       </div>
     </div>

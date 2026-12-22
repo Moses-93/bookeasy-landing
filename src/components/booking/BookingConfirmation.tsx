@@ -124,22 +124,22 @@ const BookingConfirmation: React.FC<BookingConfirmationProps> = ({
           />
         ) : null}
 
-        <div className="mt-2 pb-4 text-center text-xs text-slate-400">
-          <Link href="/terms" className="transition-colors hover:text-slate-600">
+        <div className="text-muted-foreground mt-2 pb-4 text-center text-xs">
+          <Link href="/terms" className="hover:text-foreground transition-colors">
             {tCommon('termsShort')}
           </Link>
           <span className="mx-2">•</span>
-          <Link href="/privacy-policy" className="transition-colors hover:text-slate-600">
+          <Link href="/privacy-policy" className="hover:text-foreground transition-colors">
             {tCommon('privacyShort')}
           </Link>
         </div>
 
-        <div className="fixed inset-x-0 bottom-0 z-[60] rounded-t-[28px] border-t border-slate-200/80 bg-white/80 px-4 pt-3.5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] shadow-[0_-8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md sm:px-6 sm:pt-4">
+        <div className="border-border bg-card/80 fixed inset-x-0 bottom-0 z-[60] rounded-t-[28px] border-t px-4 pt-3.5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] shadow-[0_-8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md sm:px-6 sm:pt-4">
           <div className="mx-auto w-full max-w-xl">
             <button
               type="submit"
               disabled={isSubmitting || (showContactForm && !isValid)}
-              className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition-all duration-200 hover:bg-zinc-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 sm:text-base">
+              className="bg-primary text-primary-foreground hover:bg-primary/90 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 sm:text-base">
               {isSubmitting ? <Loader2 size={22} className="animate-spin" /> : t('submit')}
             </button>
           </div>

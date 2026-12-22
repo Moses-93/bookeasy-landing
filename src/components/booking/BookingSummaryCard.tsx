@@ -33,17 +33,17 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
   const formattedTimeRange = `${format(startsAt, 'HH:mm')} – ${format(endsAt, 'HH:mm')}`;
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.03)] sm:p-5">
+    <section className="border-border bg-card relative overflow-hidden rounded-2xl border p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.03)] sm:p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <span className="text-[15px] font-semibold text-zinc-900">{dayAndMonth}</span>
-          <p className="mt-1 text-[13px] font-medium text-zinc-600 capitalize">{weekday}</p>
+          <span className="text-foreground text-[15px] font-semibold">{dayAndMonth}</span>
+          <p className="text-muted-foreground mt-1 text-[13px] font-medium capitalize">{weekday}</p>
         </div>
 
         <div className="text-right">
-          <span className="text-[15px] font-semibold text-zinc-900">{formattedTimeRange}</span>
+          <span className="text-foreground text-[15px] font-semibold">{formattedTimeRange}</span>
           <div className="mt-1 flex justify-end">
-            <span className="inline-flex items-center rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-700 tabular-nums">
+            <span className="bg-muted text-muted-foreground inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium tabular-nums">
               {t('duration', { minutes: durationMinutes })}
             </span>
           </div>
@@ -51,25 +51,25 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
       </div>
 
       <div className="relative -mx-4 my-4 flex items-center sm:-mx-5" aria-hidden="true">
-        <div className="h-5 w-2.5 shrink-0 rounded-r-full border-y border-r border-zinc-200/80 bg-[#FDFBFB]" />
+        <div className="border-border bg-background h-5 w-2.5 shrink-0 rounded-r-full border-y border-r" />
         <div
           className="mx-2 h-px flex-1"
           style={{
             backgroundImage:
-              'repeating-linear-gradient(to right, #d4d4d8 0, #d4d4d8 5px, transparent 5px, transparent 10px)',
+              'repeating-linear-gradient(to right, var(--border) 0, var(--border) 5px, transparent 5px, transparent 10px)',
           }}
         />
-        <div className="h-5 w-2.5 shrink-0 rounded-l-full border-y border-l border-zinc-200/80 bg-[#FDFBFB]" />
+        <div className="border-border bg-background h-5 w-2.5 shrink-0 rounded-l-full border-y border-l" />
       </div>
 
       <div className="space-y-3">
         <div className="space-y-2.5">
           {services.map((item, idx) => (
             <div key={idx} className="flex items-baseline justify-between gap-3 text-sm">
-              <span className="leading-tight font-medium break-words text-zinc-700">
+              <span className="text-muted-foreground leading-tight font-medium break-words">
                 {item.title}
               </span>
-              <span className="shrink-0 font-semibold text-zinc-900 tabular-nums">
+              <span className="text-foreground shrink-0 font-semibold tabular-nums">
                 {formatPrice(item.price, currency)}
               </span>
             </div>
@@ -77,7 +77,7 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
         </div>
 
         {services.length > 1 ? (
-          <div className="flex items-center justify-between border-t border-zinc-100 pt-3 text-sm font-semibold text-zinc-950 sm:text-base">
+          <div className="border-border text-foreground flex items-center justify-between border-t pt-3 text-sm font-semibold sm:text-base">
             <span>{t('total')}</span>
             <span className="tabular-nums">{formatPrice(totalPrice, currency)}</span>
           </div>

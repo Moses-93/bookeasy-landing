@@ -53,7 +53,7 @@ export const MasterHero: React.FC<{
             src={coverUrl}
             alt="Cover"
             fill
-            priority
+            preload
             className="h-full w-full object-cover"
             unoptimized
           />

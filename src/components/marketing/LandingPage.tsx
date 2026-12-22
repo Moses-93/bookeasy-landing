@@ -57,14 +57,12 @@ const LandingPage = () => {
   }, []);
 
   return (
-    <div
-      className="min-h-screen text-slate-900 transition-colors duration-300"
-      style={{ backgroundColor: '#FFFBFB' }}>
+    <div className="bg-background text-foreground min-h-screen transition-colors duration-300">
       <nav
         aria-label="Main Navigation"
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ease-out ${
           isScrolled || isMobileMenuOpen
-            ? 'border-b border-rose-100/40 bg-[#FFFBFB]/90 shadow-sm backdrop-blur-md'
+            ? 'border-border bg-background/90 border-b shadow-sm backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
@@ -78,39 +76,35 @@ const LandingPage = () => {
             />
             <Link
               href="/login"
-              className="hidden px-3 py-1.5 text-sm text-slate-600 hover:text-[#2C050C] md:block">
+              className="text-muted-foreground hover:text-foreground hidden px-3 py-1.5 text-sm md:block">
               {tCommon('nav.login')}
             </Link>
             <Link
               href="/register"
-              className="hidden rounded-xl bg-[#2B030A] px-4 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#1C0105] sm:block">
+              className="bg-primary text-primary-foreground hover:bg-primary/90 hidden rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-300 sm:block">
               {tCommon('nav.try')}
             </Link>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="rounded-lg p-2 hover:bg-rose-50/40 md:hidden"
+              className="text-foreground hover:bg-accent/60 rounded-lg p-2 md:hidden"
               aria-label={isMobileMenuOpen ? tCommon('nav.closeMenu') : tCommon('nav.openMenu')}>
-              {isMobileMenuOpen ? (
-                <X size={20} style={{ color: '#2C050C' }} />
-              ) : (
-                <Menu size={20} style={{ color: '#2C050C' }} />
-              )}
+              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
         {isMobileMenuOpen ? (
-          <div className="space-y-2 border-t border-rose-100/40 bg-[#FFFBFB] p-3 md:hidden">
+          <div className="border-border bg-background space-y-2 border-t p-3 md:hidden">
             <Link
               href="/login"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block w-full rounded-lg px-3 py-2 text-left hover:bg-rose-50/40">
+              className="hover:bg-accent/60 block w-full rounded-lg px-3 py-2 text-left">
               {tCommon('nav.login')}
             </Link>
             <Link
               href="/register"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block w-full rounded-lg bg-[#2B030A] px-3 py-2 text-left text-white">
+              className="bg-primary text-primary-foreground block w-full rounded-lg px-3 py-2 text-left">
               {tCommon('nav.try')}
             </Link>
           </div>
@@ -120,14 +114,14 @@ const LandingPage = () => {
       <main>
         <section
           id="hero"
-          className="relative flex flex-col items-center overflow-hidden bg-[linear-gradient(180deg,#FAF4F2_0%,#EAD0C9_50%,#FFFBFB_100%)] pt-28 pb-16 sm:pt-36 sm:pb-24 md:bg-[linear-gradient(180deg,#FAF4F2_0%,#F5E3DE_70%,#FFFBFB_100%)]">
+          className="from-accent to-background relative flex flex-col items-center overflow-hidden bg-gradient-to-b pt-28 pb-16 sm:pt-36 sm:pb-24">
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
             <ScrollReveal
               as="p"
               trigger="mount"
               y={15}
               delay={0.1}
-              className="mb-4 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:mb-6 sm:text-xs">
+              className="text-accent-foreground mb-4 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase sm:mb-6 sm:text-xs">
               {t('eyebrow')}
             </ScrollReveal>
             <ScrollReveal
@@ -135,12 +129,14 @@ const LandingPage = () => {
               trigger="mount"
               y={20}
               delay={0.2}
-              className="font-display max-w-4xl text-center text-4xl leading-[1.05] font-semibold tracking-tight text-[#2C050C] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+              className="font-display text-foreground max-w-4xl text-center text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
               {t.rich('hero', {
                 italic: (chunks) => (
                   <>
                     <br className="hidden sm:block" />
-                    <span className="font-display font-medium text-[#2C050C] italic">{chunks}</span>
+                    <span className="font-display text-foreground font-medium italic">
+                      {chunks}
+                    </span>
                   </>
                 ),
               })}
@@ -150,7 +146,7 @@ const LandingPage = () => {
               trigger="mount"
               y={20}
               delay={0.3}
-              className="mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed text-[#5A3D42] sm:mt-8 sm:text-lg md:text-xl">
+              className="text-muted-foreground mx-auto mt-6 max-w-2xl font-sans text-base leading-relaxed sm:mt-8 sm:text-lg md:text-xl">
               {t('subheadline')}
             </ScrollReveal>
 
@@ -162,13 +158,13 @@ const LandingPage = () => {
               className="mt-10 flex w-full flex-col items-center gap-4 sm:mt-12">
               <Link
                 href="/register"
-                className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#2B030A] px-10 py-4 text-base font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#1C0105] hover:shadow-md sm:w-auto">
+                className="bg-primary text-primary-foreground hover:bg-primary/90 flex w-full items-center justify-center gap-3 rounded-xl px-10 py-4 text-base font-semibold shadow-sm transition-all duration-300 hover:shadow-md sm:w-auto">
                 {t('primaryCta')}
                 <span className="text-xl font-light">→</span>
               </Link>
-              <p className="mt-2 flex items-center gap-2 font-mono text-[10px] tracking-wider text-[#A17078] uppercase sm:text-xs">
+              <p className="text-accent-foreground mt-2 flex items-center gap-2 font-mono text-[10px] tracking-wider uppercase sm:text-xs">
                 <span>{t('heroTrialFree')}</span>
-                <span className="text-rose-300/60">•</span>
+                <span className="text-accent-foreground/40">•</span>
                 <span>{t('heroNoCard')}</span>
               </p>
             </ScrollReveal>
@@ -181,10 +177,10 @@ const LandingPage = () => {
           id="benefits"
           className="mx-auto max-w-6xl scroll-mt-20 px-6 py-8 sm:py-10 lg:py-12">
           <ScrollReveal className="mb-8 text-center md:mb-12">
-            <p className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:text-xs">
+            <p className="text-accent-foreground mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase sm:text-xs">
               {t('benefits.eyebrow')}
             </p>
-            <h2 className="font-display mx-auto mb-4 max-w-2xl text-3xl font-semibold tracking-tight text-[#2C050C] sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-foreground mx-auto mb-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
               {t('benefits.hero')}
             </h2>
           </ScrollReveal>
@@ -201,7 +197,7 @@ const LandingPage = () => {
                 'bg-gradient-to-bl from-violet-50/80 to-purple-50/50 border border-violet-100/50',
                 'bg-gradient-to-tr from-emerald-50/80 to-teal-50/50 border border-emerald-100/50',
                 'bg-gradient-to-tl from-amber-50/80 to-orange-50/50 border border-amber-100/50',
-                'bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/50',
+                'bg-gradient-to-br from-muted to-muted/50 border border-border',
                 'bg-gradient-to-tr from-rose-50/80 to-pink-50/50 border border-rose-100/50',
               ];
               const CARD_HEIGHTS = [
@@ -245,10 +241,10 @@ const LandingPage = () => {
                   <div className={`relative z-20 ${textContainerClass}`}>
                     {index === 4 && <ShieldBan className="mb-6 h-10 w-10 text-rose-400" />}
                     {index === 5 && <HeartHandshake className="mb-6 h-10 w-10 text-rose-500" />}
-                    <h3 className="text-2xl font-semibold tracking-tight text-[#2C050C] sm:text-3xl md:text-4xl lg:text-5xl">
+                    <h3 className="text-foreground text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
                       {title}
                     </h3>
-                    <p className="mt-4 text-base leading-relaxed break-words text-[#5A3D42] sm:text-lg md:mt-6 md:text-xl md:leading-loose">
+                    <p className="text-muted-foreground mt-4 text-base leading-relaxed break-words sm:text-lg md:mt-6 md:text-xl md:leading-loose">
                       {text}
                     </p>
                   </div>
@@ -362,10 +358,10 @@ const LandingPage = () => {
           id="how-it-works"
           className="mx-auto max-w-6xl scroll-mt-20 px-6 py-8 sm:py-10 lg:py-12">
           <ScrollReveal className="mb-8 text-center md:mb-12">
-            <p className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:text-xs">
+            <p className="text-accent-foreground mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase sm:text-xs">
               {t('howItWorks.eyebrow')}
             </p>
-            <h2 className="font-display mx-auto mb-4 max-w-2xl text-3xl font-semibold tracking-tight text-[#2C050C] sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-foreground mx-auto mb-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
               {t('howItWorks.hero')}
             </h2>
           </ScrollReveal>
@@ -379,25 +375,25 @@ const LandingPage = () => {
                 return (
                   <div key={key} className="relative flex items-start gap-4 sm:gap-5">
                     {isFirst ? (
-                      <div className="absolute top-5 bottom-0 left-[19px] z-0 w-[1.5px] bg-rose-100/50" />
+                      <div className="bg-border absolute top-5 bottom-0 left-[19px] z-0 w-[1.5px]" />
                     ) : null}
                     {!isFirst && !isLast && (
-                      <div className="absolute top-0 bottom-0 left-[19px] z-0 w-[1.5px] bg-rose-100/50" />
+                      <div className="bg-border absolute top-0 bottom-0 left-[19px] z-0 w-[1.5px]" />
                     )}
                     {isLast ? (
-                      <div className="absolute top-0 left-[19px] z-0 h-5 w-[1.5px] bg-rose-100/50" />
+                      <div className="bg-border absolute top-0 left-[19px] z-0 h-5 w-[1.5px]" />
                     ) : null}
 
                     <div className="flex flex-shrink-0 flex-col items-center">
-                      <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#2B030A] text-sm font-semibold text-white shadow-sm">
+                      <div className="bg-primary text-primary-foreground relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold shadow-sm">
                         {stepNumber}
                       </div>
                     </div>
                     <div className={`pt-1 ${isLast ? 'pb-0' : 'pb-6 sm:pb-8'}`}>
-                      <h3 className="text-base leading-tight font-semibold text-[#2C050C] sm:text-lg">
+                      <h3 className="text-foreground text-base leading-tight font-semibold sm:text-lg">
                         {t(`howItWorks.steps.${key}.title`)}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed break-words text-[#5A3D42] sm:text-base">
+                      <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed break-words sm:text-base">
                         {t(`howItWorks.steps.${key}.text`)}
                       </p>
                     </div>
@@ -408,21 +404,21 @@ const LandingPage = () => {
           </div>
 
           <div className="relative hidden lg:block">
-            <div className="absolute top-5 left-[20px] z-0 h-[1.5px] w-[75%] bg-rose-100/50" />
+            <div className="bg-border absolute top-5 left-[20px] z-0 h-[1.5px] w-[75%]" />
 
             <div className="grid grid-cols-4 gap-8">
               {HOW_IT_WORKS_KEYS.map((key, index) => {
                 const stepNumber = String(index + 1).padStart(2, '0');
                 return (
                   <ScrollReveal key={key} className="relative z-10 flex flex-col items-start">
-                    <div className="mb-4 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#2B030A] text-sm font-semibold text-white shadow-sm">
+                    <div className="bg-primary text-primary-foreground mb-4 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold shadow-sm">
                       {stepNumber}
                     </div>
                     <div>
-                      <h3 className="mb-2 text-lg font-semibold tracking-tight text-[#2C050C]">
+                      <h3 className="text-foreground mb-2 text-lg font-semibold tracking-tight">
                         {t(`howItWorks.steps.${key}.title`)}
                       </h3>
-                      <p className="text-sm leading-relaxed break-words text-[#5A3D42]">
+                      <p className="text-muted-foreground text-sm leading-relaxed break-words">
                         {t(`howItWorks.steps.${key}.text`)}
                       </p>
                     </div>
@@ -437,16 +433,16 @@ const LandingPage = () => {
 
         <section
           id="pricing"
-          className="w-full scroll-mt-20 border-t border-rose-100/30 bg-white py-8 sm:py-10 lg:py-12">
+          className="border-border bg-card w-full scroll-mt-20 border-t py-8 sm:py-10 lg:py-12">
           <div className="mx-auto max-w-5xl px-6">
             <ScrollReveal className="mb-6 text-center sm:mb-10 md:mb-16">
-              <p className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8F5E66] uppercase sm:text-xs">
+              <p className="text-accent-foreground mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase sm:text-xs">
                 {t('pricingEyebrow')}
               </p>
-              <h2 className="font-display mx-auto max-w-2xl text-3xl font-bold tracking-tight text-[#2C050C] sm:text-4xl md:text-5xl">
+              <h2 className="font-display text-foreground mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
                 {t('pricingTitle')}
               </h2>
-              <p className="mx-auto mt-3 max-w-2xl font-sans text-base leading-relaxed text-[#5A3D42] sm:mt-4 sm:text-lg md:text-xl">
+              <p className="text-muted-foreground mx-auto mt-3 max-w-2xl font-sans text-base leading-relaxed sm:mt-4 sm:text-lg md:text-xl">
                 {t('pricingSubheadline')}
               </p>
             </ScrollReveal>

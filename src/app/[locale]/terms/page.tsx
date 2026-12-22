@@ -7,21 +7,15 @@ import { permanentRedirect } from 'next/navigation';
 import Brand from '@/components/ui/Brand';
 import Footer from '@/components/ui/Footer';
 import { SharedMarkdownRenderer } from '@/components/ui/MarkdownContent';
+import { buildLegalMetadata } from '@/i18n/seo';
 
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildLegalMetadata({
+  path: '/terms',
   title: 'Умови користування',
   description: 'Договір публічної оферти та умови користування сервісом BOOKEASY.',
-  alternates: {
-    canonical: '/terms',
-  },
-  openGraph: {
-    title: 'Умови користування — BOOKEASY',
-    description: 'Договір публічної оферти та умови користування сервісом BOOKEASY.',
-    url: 'https://bookeasy.com.ua/terms',
-  },
-};
+});
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -8,12 +8,20 @@
       "closeMenu": "Close menu",
       "home": "Home"
     },
+    "appStore": {
+      "badgeAriaLabel": "Download BOOKEASY on the App Store"
+    },
     "footer": {
+      "description": "BOOKEASY — appointment scheduling and client management app.",
+      "contactHeading": "Contact",
+      "legalHeading": "Legal",
+      "navAriaLabel": "Footer navigation",
       "support": "Support",
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
       "termsShort": "Terms",
-      "privacyShort": "Privacy"
+      "privacyShort": "Privacy",
+      "copyright": "© {year} BOOKEASY. All rights reserved."
     },
     "languageSwitcher": {
       "ariaLabel": "Select language",
@@ -149,8 +157,8 @@
           "answer": "You share your personal booking link on social media. Clients pick a service and available time slot and enter their details. You receive a notification, and the client gets a confirmation and visit reminder."
         },
         {
-          "question": "How do I install the app on my phone?",
-          "answer": "Open bookeasy.com.ua in Safari → Share → Add to Home Screen → Add. You can also use the native iOS app."
+          "question": "How do I get started with BOOKEASY?",
+          "answer": "On iPhone, install the official BOOKEASY app from the App Store. On Android or desktop, open bookeasy.com.ua in your browser to sign up in a minute — you can also add the web app to your Home Screen."
         },
         {
           "question": "Can you help migrate my existing data?",

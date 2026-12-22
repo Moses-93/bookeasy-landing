@@ -5,7 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 
 import { getAllMessages } from '@/i18n/messages';
 import { routing } from '@/i18n/routing';
-import { buildLandingMetadata } from '@/i18n/seo';
+import { buildBaseLayoutMetadata } from '@/i18n/seo';
 
 import type { Metadata } from 'next';
 import '../globals.css';
@@ -36,7 +36,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const validLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const messages = await getAllMessages(validLocale);
-  return buildLandingMetadata(validLocale, messages);
+  return buildBaseLayoutMetadata(validLocale, messages);
 }
 
 export default async function LocaleLayout({

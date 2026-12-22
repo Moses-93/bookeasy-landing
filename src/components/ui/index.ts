@@ -1,3 +1,4 @@
+export { default as AppStoreBadge } from './AppStoreBadge';
 export { default as Brand } from './Brand';
 export { default as Footer } from './Footer';
 export * from './ScrollReveal';

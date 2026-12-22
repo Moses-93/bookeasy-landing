@@ -7,21 +7,15 @@ import { permanentRedirect } from 'next/navigation';
 import Brand from '@/components/ui/Brand';
 import Footer from '@/components/ui/Footer';
 import { SharedMarkdownRenderer } from '@/components/ui/MarkdownContent';
+import { buildLegalMetadata } from '@/i18n/seo';
 
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildLegalMetadata({
+  path: '/privacy-policy',
   title: 'Політика конфіденційності',
   description: 'Політика конфіденційності та захисту персональних даних сервісу BOOKEASY.',
-  alternates: {
-    canonical: '/privacy-policy',
-  },
-  openGraph: {
-    title: 'Політика конфіденційності — BOOKEASY',
-    description: 'Політика конфіденційності та захисту персональних даних сервісу BOOKEASY.',
-    url: 'https://bookeasy.com.ua/privacy-policy',
-  },
-};
+});
 
 export default async function PrivacyPolicyPage({
   params,

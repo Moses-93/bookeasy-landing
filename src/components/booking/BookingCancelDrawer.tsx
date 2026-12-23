@@ -65,19 +65,19 @@ export const BookingCancelDrawer: React.FC<BookingCancelDrawerProps> = ({
       <Drawer.Portal>
         <Drawer.Backdrop
           data-surface="storefront"
-          className="fixed inset-0 z-50 bg-black/45 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-swiping:transition-none data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 supports-[-webkit-touch-callout:none]:absolute"
+          className="fixed inset-0 z-50 bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] [--backdrop-opacity:0.45] data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0 supports-[-webkit-touch-callout:none]:absolute supports-[-webkit-touch-callout:none]:min-h-dvh"
         />
 
         <Drawer.Viewport
           data-surface="storefront"
           className="fixed inset-0 z-50 flex items-end justify-center sm:p-6">
-          <Drawer.Popup className="bg-card text-foreground border-border relative -mb-[var(--bleed)] w-full max-w-md transform-[translateY(var(--drawer-swipe-movement-y,0px))] rounded-t-[28px] border-t px-5 pt-3 pb-[calc(max(1.5rem,env(safe-area-inset-bottom))+var(--bleed))] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] outline-none [--bleed:3rem] data-swiping:transition-none data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full motion-reduce:transition-opacity motion-reduce:data-[ending-style]:translate-y-0 motion-reduce:data-[ending-style]:opacity-0 motion-reduce:data-[starting-style]:translate-y-0 motion-reduce:data-[starting-style]:opacity-0 sm:mb-0 sm:rounded-[28px] sm:border sm:p-6 sm:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.18)]">
-            <Drawer.Content>
-              <div
-                className="bg-border mx-auto mb-5 h-1.5 w-10 rounded-full sm:hidden"
-                aria-hidden="true"
-              />
+          <Drawer.Popup className="bg-card text-foreground border-border relative -mb-[3rem] max-h-[calc(80%+3rem)] w-full max-w-md [transform:translateY(var(--drawer-swipe-movement-y))] touch-auto overflow-y-auto overscroll-contain rounded-t-[28px] border-t px-5 pt-3 pb-[calc(max(1.5rem,env(safe-area-inset-bottom,0px))+3rem)] shadow-[0_-12px_40px_rgba(0,0,0,0.12)] transition-transform duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] outline-none data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-swiping:select-none supports-[-webkit-touch-callout:none]:max-h-[calc(80vh+3rem)] motion-reduce:transition-opacity motion-reduce:data-ending-style:[transform:translateY(0)] motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:[transform:translateY(0)] motion-reduce:data-starting-style:opacity-0 sm:mb-0 sm:rounded-[28px] sm:border sm:p-6 sm:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.18)]">
+            <div
+              className="bg-border mx-auto mb-5 h-1.5 w-10 rounded-full sm:hidden"
+              aria-hidden="true"
+            />
 
+            <Drawer.Content>
               <div className="flex flex-col items-center text-center">
                 <div className="bg-destructive-soft text-destructive flex h-12 w-12 items-center justify-center rounded-2xl">
                   <CalendarX2 className="h-6 w-6" strokeWidth={1.8} />

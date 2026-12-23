@@ -3,11 +3,14 @@
 import React from 'react';
 
 import { format, parseISO } from 'date-fns';
-import { CalendarX, Loader2 } from 'lucide-react';
+import { CalendarX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import CustomCalendar from '@/components/ui/CustomCalendar';
+import { Skeleton, SkeletonGroup } from '@/components/ui/Skeleton';
 import type { IBookableTimeSlot } from '@/lib/types';
+
+const SLOT_SKELETON_COUNT = 8;
 
 interface TimePickerProps {
   availableDates: string[];
@@ -68,51 +71,53 @@ const TimePicker: React.FC<TimePickerProps> = ({
 
       {/* Available Time Slots Grid */}
       <div className="w-full max-w-md flex-1 space-y-3 sm:space-y-4">
+        <div role="status" className="sr-only">
+          {isSlotsLoading ? t('loadingSlots') : null}
+        </div>
+
         <div className="border-border flex items-center justify-between border-b pb-2">
           <h4 className="text-muted-foreground text-[11px] font-semibold tracking-[0.2em] uppercase">
             {t('availableTime')}
           </h4>
-          {isSlotsLoading ? (
-            <div className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase">
-              <Loader2 className="h-3 w-3 animate-spin" />
-              {t('loadingSlots')}
-            </div>
-          ) : null}
         </div>
 
-        {isSlotsLoading && timeSlots.length === 0 ? (
-          <div className="border-border bg-card/60 flex h-32 items-center justify-center rounded-[24px] border shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
-            <Loader2 className="text-muted-foreground/40 h-6 w-6 animate-spin" />
-          </div>
-        ) : timeSlots.length > 0 ? (
-          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
-            {timeSlots.map((slot) => {
-              const isSelected = selectedSlot?.startTime === slot.startTime;
-              const slotTime = formatSlotTime(slot);
+        <div aria-busy={isSlotsLoading}>
+          {isSlotsLoading && timeSlots.length === 0 ? (
+            <SkeletonGroup className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
+              {Array.from({ length: SLOT_SKELETON_COUNT }).map((_, index) => (
+                <Skeleton key={index} className="h-9 w-full rounded-full sm:h-10" />
+              ))}
+            </SkeletonGroup>
+          ) : timeSlots.length > 0 ? (
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
+              {timeSlots.map((slot) => {
+                const isSelected = selectedSlot?.startTime === slot.startTime;
+                const slotTime = formatSlotTime(slot);
 
-              return (
-                <button
-                  key={slot.startTime}
-                  onClick={() => onSelectSlot(slot)}
-                  className={`w-full rounded-full px-2 py-2 text-sm font-semibold transition-all active:scale-95 sm:px-4 sm:py-2.5 ${
-                    isSelected
-                      ? 'bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(0,0,0,0.2)]'
-                      : 'bg-card/60 text-foreground hover:bg-card shadow-sm hover:shadow-md'
-                  }`}>
-                  {slotTime}
-                </button>
-              );
-            })}
-          </div>
-        ) : !selectedDate ? (
-          <div className="border-border bg-card/60 rounded-[24px] border px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
-            <p className="text-muted-foreground text-sm font-medium">{t('selectDatePrompt')}</p>
-          </div>
-        ) : (
-          <div className="border-border bg-card/60 rounded-[24px] border px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
-            <p className="text-muted-foreground text-sm font-medium">{t('noSlotsForDate')}</p>
-          </div>
-        )}
+                return (
+                  <button
+                    key={slot.startTime}
+                    onClick={() => onSelectSlot(slot)}
+                    className={`w-full rounded-full px-2 py-2 text-sm font-semibold transition-all active:scale-95 sm:px-4 sm:py-2.5 ${
+                      isSelected
+                        ? 'bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(0,0,0,0.2)]'
+                        : 'bg-card/60 text-foreground hover:bg-card shadow-sm hover:shadow-md'
+                    }`}>
+                    {slotTime}
+                  </button>
+                );
+              })}
+            </div>
+          ) : !selectedDate ? (
+            <div className="border-border bg-card/60 rounded-[24px] border px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
+              <p className="text-muted-foreground text-sm font-medium">{t('selectDatePrompt')}</p>
+            </div>
+          ) : (
+            <div className="border-border bg-card/60 rounded-[24px] border px-4 py-8 text-center shadow-[0_4px_24px_rgba(0,0,0,0.02)] backdrop-blur-md">
+              <p className="text-muted-foreground text-sm font-medium">{t('noSlotsForDate')}</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

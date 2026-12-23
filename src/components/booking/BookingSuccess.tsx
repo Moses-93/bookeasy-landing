@@ -244,14 +244,12 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({
         </section>
       ) : null}
 
-      {canCancel || isManageOpen ? (
-        <BookingCancelDrawer
-          open={isManageOpen}
-          onOpenChange={setIsManageOpen}
-          bookingPublicId={booking.publicId}
-          onCancelled={handleCancelled}
-        />
-      ) : null}
+      <BookingCancelDrawer
+        open={isManageOpen}
+        onOpenChange={setIsManageOpen}
+        bookingPublicId={booking.publicId}
+        onCancelled={handleCancelled}
+      />
     </div>
   );
 };

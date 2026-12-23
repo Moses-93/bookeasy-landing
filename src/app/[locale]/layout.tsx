@@ -60,7 +60,7 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth antialiased`}>
       <body className="flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          {children}
+          <div className="isolate flex min-h-screen flex-1 flex-col">{children}</div>
         </NextIntlClientProvider>
       </body>
     </html>

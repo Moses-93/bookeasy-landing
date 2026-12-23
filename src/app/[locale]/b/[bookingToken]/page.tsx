@@ -43,6 +43,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
+function getServerNowMs(): number {
+  return Date.now();
+}
+
 export default async function PublicBookingPage({ params, searchParams }: PageProps) {
   const { locale, bookingToken } = await params;
   if (!hasLocale(routing.locales, locale)) {
@@ -72,6 +76,7 @@ export default async function PublicBookingPage({ params, searchParams }: PagePr
   }
 
   const showSuccessBadge = search.confirmed === 'true';
+  const serverNowMs = getServerNowMs();
 
   return (
     <div data-surface="storefront" className="bg-background min-h-screen pb-16">
@@ -99,7 +104,11 @@ export default async function PublicBookingPage({ params, searchParams }: PagePr
       </header>
 
       <main className="mx-auto max-w-xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-        <BookingSuccess booking={booking} showSuccessBadge={showSuccessBadge} />
+        <BookingSuccess
+          booking={booking}
+          showSuccessBadge={showSuccessBadge}
+          serverNowMs={serverNowMs}
+        />
       </main>
     </div>
   );

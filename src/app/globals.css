@@ -78,7 +78,7 @@
   }
 
   body {
-    @apply bg-background text-foreground min-h-screen min-w-80 font-sans antialiased;
+    @apply bg-background text-foreground relative min-h-screen min-w-80 font-sans antialiased;
   }
 
   button {

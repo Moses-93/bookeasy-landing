@@ -150,6 +150,10 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
     const status = response.status;
 
+    if (status === 404) {
+      throw new NotFoundError(message || 'Not found', responseData);
+    }
+
     if (status === 409) {
       throw new ConflictError(message || 'Conflict', responseData, hasServerMessage);
     }
@@ -165,6 +169,10 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
       'generic',
       hasServerMessage
     );
+  }
+
+  if (response.status === 204 || response.headers.get('content-length') === '0') {
+    return undefined as T;
   }
 
   return response.json();
@@ -252,4 +260,13 @@ export async function createAnonymousBooking(
  */
 export async function fetchPublicBooking(bookingToken: string): Promise<IPublicBooking> {
   return apiFetch<IPublicBooking>(`/api/v1/bookings/${encodeURIComponent(bookingToken)}`);
+}
+
+/**
+ * Cancel a public booking by its obfuscated public token.
+ */
+export async function cancelPublicBooking(bookingToken: string): Promise<void> {
+  await apiFetch<void>(`/api/v1/bookings/${encodeURIComponent(bookingToken)}/cancel`, {
+    method: 'PATCH',
+  });
 }

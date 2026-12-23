@@ -6,31 +6,69 @@ import Image from 'next/image';
 
 import { TZDate } from '@date-fns/tz';
 import InstagramIcon from '@mui/icons-material/Instagram';
-import { MapPin, Phone, Send } from 'lucide-react';
+import { CalendarCog, ChevronRight, MapPin, Phone, Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import type { IPublicBooking } from '@/lib/types';
+import { Link, useRouter } from '@/i18n/navigation';
+import { canCancelBooking } from '@/lib/booking';
+import type { IBookingStatus, IPublicBooking } from '@/lib/types';
 import { phoneNumberSchema } from '@/lib/types';
 
+import BookingCancelDrawer from './BookingCancelDrawer';
 import BookingStatusBadge from './BookingStatusBadge';
 import BookingSummaryCard from './BookingSummaryCard';
 
 interface BookingSuccessProps {
   booking: IPublicBooking;
   showSuccessBadge?: boolean;
+  serverNowMs: number;
 }
 
 /**
  * Booking confirmation success view in Apple HIG style.
  *
  * Provides instant confirmation feedback, master profile context,
- * booking details summary, Telegram bot authorization CTA, and return action.
+ * booking details summary, Telegram bot authorization CTA, and booking management.
  */
-const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBadge = false }) => {
+const BookingSuccess: React.FC<BookingSuccessProps> = ({
+  booking,
+  showSuccessBadge = false,
+  serverNowMs,
+}) => {
+  const router = useRouter();
   const t = useTranslations('booking');
+  const [cancelledLocally, setCancelledLocally] = React.useState(false);
+  const [isManageOpen, setIsManageOpen] = React.useState(false);
+
+  const effectiveStatus: IBookingStatus = cancelledLocally ? 'cancelled' : booking.status;
+  const isCancelled = effectiveStatus === 'cancelled';
+  const canCancel = canCancelBooking(
+    {
+      status: effectiveStatus,
+      allowBookingCancellation: booking.allowBookingCancellation,
+      startTime: booking.startTime,
+    },
+    new Date(serverNowMs)
+  );
+
   const startsAt = new TZDate(booking.startTime, booking.timezone);
   const endsAt = new TZDate(booking.endTime, booking.timezone);
   const durationMinutes = Math.round((endsAt.getTime() - startsAt.getTime()) / 60000);
+
+  const handleCancelled = () => {
+    setCancelledLocally(true);
+    setIsManageOpen(false);
+
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('confirmed')) {
+        url.searchParams.delete('confirmed');
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    }
+
+    router.refresh();
+  };
 
   const baseBotUrl = process.env.NEXT_PUBLIC_TELEGRAM_BOT_URL;
 
@@ -85,7 +123,11 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {showSuccessBadge ? <BookingStatusBadge /> : null}
+      {isCancelled ? (
+        <BookingStatusBadge variant="cancelled" />
+      ) : showSuccessBadge ? (
+        <BookingStatusBadge variant="confirmed" />
+      ) : null}
 
       <section className="border-border bg-card rounded-2xl border p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
         <div className="flex items-center justify-between gap-3">
@@ -161,6 +203,25 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
         currency={booking.currency}
       />
 
+      {isCancelled ? (
+        <Link
+          href={`/m/${booking.masterToken}`}
+          className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/30 flex h-12 w-full items-center justify-center rounded-2xl text-[15px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.12)] transition-all focus-visible:ring-2 focus-visible:outline-none active:scale-[0.98]">
+          {t('cancel.bookAgain')}
+        </Link>
+      ) : canCancel ? (
+        <button
+          type="button"
+          onClick={() => setIsManageOpen(true)}
+          className="border-border bg-card text-foreground hover:bg-muted/50 focus-visible:ring-ring/30 flex h-[52px] w-full items-center justify-between rounded-2xl border px-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all focus-visible:ring-2 focus-visible:outline-none active:scale-[0.985] sm:px-5">
+          <span className="flex items-center gap-3 text-sm font-semibold">
+            <CalendarCog className="text-muted-foreground h-[18px] w-[18px] shrink-0" />
+            <span>{t('cancel.manageAction')}</span>
+          </span>
+          <ChevronRight className="text-muted-foreground/60 h-4 w-4 shrink-0" />
+        </button>
+      ) : null}
+
       {botUrl ? (
         <section className="overflow-hidden rounded-2xl border border-sky-200/50 bg-sky-50/40 p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
           <div>
@@ -181,6 +242,15 @@ const BookingSuccess: React.FC<BookingSuccessProps> = ({ booking, showSuccessBad
             <span>{t('success.telegramCta')}</span>
           </a>
         </section>
+      ) : null}
+
+      {canCancel || isManageOpen ? (
+        <BookingCancelDrawer
+          open={isManageOpen}
+          onOpenChange={setIsManageOpen}
+          bookingPublicId={booking.publicId}
+          onCancelled={handleCancelled}
+        />
       ) : null}
     </div>
   );

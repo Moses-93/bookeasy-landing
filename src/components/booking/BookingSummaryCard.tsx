@@ -33,7 +33,7 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
   const formattedTimeRange = `${format(startsAt, 'HH:mm')} – ${format(endsAt, 'HH:mm')}`;
 
   return (
-    <section className="border-border bg-card relative overflow-hidden rounded-2xl border p-4 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.03)] sm:p-5">
+    <section className="border-border bg-card relative overflow-hidden rounded-2xl border p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <span className="text-foreground text-[15px] font-semibold">{dayAndMonth}</span>

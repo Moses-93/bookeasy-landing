@@ -340,8 +340,22 @@
       "pending": "Pending confirmation",
       "completed": "Visit completed",
       "cancelled": "Booking cancelled",
+      "cancelledSubtitle": "You can choose another time with the specialist",
       "rejected": "Booking declined",
       "noShow": "No-show"
+    },
+    "cancel": {
+      "manageAction": "Manage booking",
+      "sheetTitle": "Cancel booking?",
+      "sheetDescription": "Plans changed? You can always choose another time later.",
+      "confirmAction": "Cancel",
+      "keepAction": "Keep",
+      "bookAgain": "Book again",
+      "errors": {
+        "disabled": "You cannot cancel this appointment. Please contact the specialist.",
+        "notCancellable": "This booking can no longer be cancelled.",
+        "generic": "Could not cancel the booking. Please try again."
+      }
     },
     "success": {
       "badge": "You're booked!",

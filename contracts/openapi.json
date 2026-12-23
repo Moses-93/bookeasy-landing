@@ -118,6 +118,47 @@
         }
       }
     },
+    "/api/v1/bookings/{public_id}/cancel": {
+      "patch": {
+        "tags": [
+          "public:bookings"
+        ],
+        "summary": "Cancels a public booking.",
+        "description": "Cancels a customer appointment without requiring authentication. Releases the occupied time slot back to the specialist's schedule if the appointment has not yet passed and notifies the specialist. Repeating the request for an already cancelled appointment succeeds with no additional side effects.",
+        "operationId": "cancel_public_booking_api_v1_bookings__public_id__cancel_patch",
+        "parameters": [
+          {
+            "name": "public_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Public Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not Found: Appointment does not exist."
+          },
+          "409": {
+            "description": "Conflict: Online booking cancellation is disabled by the specialist."
+          },
+          "422": {
+            "description": "Unprocessable Content: Appointment is already completed or not in a cancellable state."
+          },
+          "500": {
+            "description": "Internal Server Error: Unexpected system failure"
+          },
+          "503": {
+            "description": "Service Unavailable: Service is temporarily unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/masters/{master_token}/public-profile": {
       "get": {
         "tags": [
